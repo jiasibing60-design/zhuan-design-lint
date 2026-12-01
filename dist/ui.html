@@ -1,23 +1,705 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>转转 Design Lint</title><style>:root{font-family:Inter,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:12px;color:var(--figma-color-text,#111);background:var(--figma-color-bg,#fff);--red:#ff0f27;--bg:var(--figma-color-bg,#fff);--line:var(--figma-color-border,#ededee);--muted:var(--figma-color-text-secondary,#888);--surface:var(--figma-color-bg-secondary,#f7f7f8)}*{box-sizing:border-box}body{margin:0;height:100vh;display:flex;flex-direction:column;overflow:hidden}button,input,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer}button{padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}button:hover{background:var(--surface)}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #42a0ff;outline-offset:2px}[hidden]{display:none!important}header{padding:16px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);flex-shrink:0}.brand{display:flex;align-items:center;gap:8px}.brand strong{font-size:13px;font-weight:650}.brand-icon{width:23px;height:23px;display:grid;place-items:center;background:var(--red);color:#fff;border-radius:6px;font-size:15px}.header-tools{display:flex;gap:12px}.header-tools button{border:0;padding:3px 0;color:var(--muted);font-size:11px}.header-tools button.active{color:var(--red)}main{padding:18px;flex:1;min-height:0;overflow:auto}footer{padding:11px 18px;border-top:1px solid var(--line);display:flex;gap:6px;align-items:center;color:var(--muted);font-size:10px;flex-shrink:0}footer a{color:var(--muted);text-decoration:none;margin-left:auto}.status-dot{width:4px;height:4px;border-radius:50%;background:#72b857}.eyebrow{font-size:11px;margin-bottom:10px;font-weight:600}.eyebrow span{float:right;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-weight:400}.scope-row{display:flex;gap:8px}select{background:var(--bg);padding:8px;border:1px solid var(--line);border-radius:6px}.scope-row select{flex:1;min-width:0}.primary{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}.primary:hover{background:#e9001d}.hint{color:var(--muted);font-size:10px;line-height:1.65;margin:8px 0 0}.quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.quick-actions button{font-weight:500;padding:10px}.quick-actions button span{color:var(--muted);margin-right:5px}.quick-actions button:first-child{color:var(--red);border-color:#ffd8dd;background:#fff7f8}.quick-actions button:first-child span{color:var(--red)}.action-hint{margin-bottom:8px}.welcome{text-align:center;padding:75px 0 60px}.welcome-check{display:block;margin:0 auto 18px;width:36px;height:36px;line-height:36px;background:var(--surface);border-radius:50%;font-size:21px;color:#bbb}h1{font-size:15px;margin:0 0 10px;font-weight:550}.welcome p{line-height:1.9;color:var(--muted);font-size:11px;margin:0}.summary{margin:20px 0 14px}.summary strong{font-size:14px;font-weight:600}.summary p{font-size:10px;color:var(--muted);margin:6px 0 0;line-height:1.6}.summary.good strong{color:#4f9855}.stats{display:flex;gap:5px;margin-bottom:12px}.stats button{border:0;padding:6px 9px;color:var(--muted);font-size:11px}.stats button span{font-size:10px;margin-left:3px;opacity:.7}.stats button.active{color:var(--red);background:#fff2f2}.filter-row{display:flex;gap:6px;margin-bottom:10px}.filter-row select{font-size:10px;max-width:90px;padding:7px}.search{flex:1;min-width:0;display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:7px 8px;background:var(--surface)}.search span{font-size:17px;color:var(--muted)}.search input{width:100%;min-width:0;outline:0;border:0;background:transparent;font-size:11px}.text-button{border:0;background:none!important;padding:3px 0;font-size:10px;color:var(--muted)}.text-button.active{color:var(--figma-color-text,#111)}.list-toolbar{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px}.list-toolbar>div{display:flex;gap:10px}.repair-toolbar{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--muted);margin-bottom:8px}.repair-toolbar label{display:flex;gap:4px;align-items:center}.repair-toolbar button{font-size:10px;padding:4px 7px;color:var(--red)}input[type=checkbox],input[type=radio]{accent-color:var(--red)}.issue-list{display:flex;flex-direction:column}.issue-card{padding:13px 0;border-top:1px solid var(--line)}.issue-header{display:flex;align-items:center;gap:7px}.issue-header input{width:12px;height:12px;margin:0;flex-shrink:0}.issue-header h3{font-size:11px;font-weight:550;line-height:1.5;margin:0;flex:1}.severity-tag{color:#d20f25;font-size:9px;white-space:nowrap}.severity-tag.warning{color:#a97c28}.layer-button{display:block;border:0;background:none!important;padding:0;text-align:left;font-size:10px;color:var(--muted);margin:6px 0 0 19px;max-width:calc(100% - 19px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.issue-value{margin:5px 0 0 19px;font-size:10px;line-height:1.7;color:var(--muted)}.swatch{display:inline-block;vertical-align:middle;width:9px;height:9px;border:1px solid #ddd;border-radius:2px;margin-right:5px}.issue-actions{display:flex;align-items:center;gap:14px;margin:8px 0 0 19px;position:relative}.issue-actions button{border:0;padding:0;background:none!important;font-size:10px;color:var(--muted)}.issue-actions .repair-link{color:var(--red)}.issue-actions details{margin-left:auto;font-size:10px;color:var(--muted)}summary{cursor:pointer}.issue-detail{line-height:1.8;overflow-wrap:anywhere;font-size:10px;background:var(--surface);padding:9px;border-radius:5px;margin-top:8px}.issue-actions:has(details[open]){flex-wrap:wrap}.issue-actions details[open]{width:100%}.empty-list{text-align:center;padding:28px 10px;color:var(--muted);font-size:11px;line-height:1.9}.report-details{border-top:1px solid var(--line);padding-top:12px;margin-top:12px;font-size:10px;color:var(--muted)}.report-row{display:flex;justify-content:space-between;align-items:center;gap:4px;margin-top:10px}.report-row button{font-size:10px;padding:5px 7px}.coverage{line-height:1.8;margin-top:9px}.progress{display:flex;align-items:center;gap:7px;margin:14px 0;font-size:11px;color:var(--muted)}.spinner{width:12px;height:12px;border-radius:50%;border:2px solid #ffced3;border-top-color:var(--red);animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.note{font-size:10px;color:var(--muted);line-height:1.8;padding:10px;background:var(--surface);border-radius:6px}#repair-feedback{margin-top:12px}#repair-feedback strong{color:var(--figma-color-text,#111);font-weight:500}.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.section-title h2{margin:0;font-size:14px}.section-title button{padding:0;border:0;color:var(--muted);font-size:10px}.settings-card{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px}.settings-card h3{font-size:11px;color:var(--muted);margin:0 0 6px}.settings-card label{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0}.settings-card strong{display:block;font-weight:500;font-size:11px}.settings-card small{display:block;color:var(--muted);line-height:1.6;font-size:10px;margin-top:3px}.settings-card input{flex-shrink:0}.scale-label{display:block!important}.scale-label select{margin-top:8px;width:100%;font-size:11px}.full{width:100%;margin:3px 0 9px}.spec-heading{display:flex;align-items:center;justify-content:space-between;margin:20px 0 10px}.spec-heading h3{font-size:12px;margin:0}.spec-heading span{font-size:10px;color:var(--muted)}.token-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.token-item{display:flex;gap:7px;align-items:center;padding:8px 0}.token-swatch{width:20px;height:20px;border:1px solid var(--line);border-radius:4px;flex-shrink:0}.token-item strong{display:block;font-size:10px;font-weight:500}.token-item small{font-size:9px;display:block;margin-top:3px;color:var(--muted)}.spec-values{font-size:11px;line-height:1.9;color:var(--muted)}.spec-values b{font-weight:500;color:var(--figma-color-text,#111)}.spec-pill{display:inline-block;font-size:10px;background:var(--surface);padding:5px 7px;border-radius:4px;margin:0 5px 6px 0}.spec-source{display:block;color:var(--red);font-size:11px;margin:18px 0;text-decoration:none}#toast{position:fixed;bottom:46px;left:18px;right:18px;border-radius:6px;background:#222;color:#fff;padding:11px 13px;font-size:11px;line-height:1.7;z-index:10}dialog{max-width:calc(100vw - 24px);width:370px;border:1px solid var(--line);border-radius:9px;padding:16px;background:var(--bg);color:inherit}dialog::backdrop{background:#0004}dialog h3{font-size:14px;font-weight:600;margin:0 0 8px}dialog p{font-size:11px;line-height:1.8;color:var(--muted)}dialog textarea{width:100%;height:80px;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);resize:vertical}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;padding-top:14px}.candidate-label{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:11px}.candidate-label small{font-size:10px;color:var(--muted)}#repair-dialog,#cleanup-dialog{padding:0;max-height:calc(100vh - 24px);display:flex;flex-direction:column}#repair-dialog:not([open]),#cleanup-dialog:not([open]){display:none}.repair-dialog-header{padding:16px;border-bottom:1px solid var(--line);flex-shrink:0}.repair-dialog-header p{margin:6px 0 9px}.repair-dialog-header label{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--muted)}#repair-items,#cleanup-items{padding:0 16px;overflow:auto;min-height:70px}.repair-item{padding:13px 0;border-bottom:1px solid var(--line)}.repair-item-title{display:flex;gap:6px;align-items:center;font-size:11px}.repair-item-title strong{font-weight:550;overflow-wrap:anywhere}.repair-problem{margin:6px 0!important;font-size:11px}.repair-before,.repair-detail,.repair-note{color:var(--muted);font-size:10px;line-height:1.7}.repair-note{margin-top:5px}.repair-options{margin:8px 0;font-size:11px}.repair-options summary{padding:8px;background:var(--surface);border-radius:5px}.repair-option-list{display:flex;flex-direction:column;max-height:200px;overflow:auto;padding:4px 0}.repair-radio{display:flex;align-items:center;gap:5px;padding:6px 0;font-size:11px}#repair-dialog>.dialog-actions,#cleanup-dialog>.dialog-actions{border-top:1px solid var(--line);padding:12px 16px;flex-shrink:0}.cleanup-item{display:flex;align-items:flex-start;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}.cleanup-item>input{margin:3px 0 0;flex-shrink:0}.cleanup-item>span{min-width:0;flex:1}.cleanup-item strong{font-size:11px;font-weight:550;display:block}.cleanup-item small{display:block;font-size:10px;line-height:1.7;color:var(--muted);margin-top:3px}.cleanup-path{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cleanup-item button{font-size:10px;color:var(--muted);border:0;padding:2px 0}#cleanup-meta{font-size:10px}@media(prefers-reduced-motion:reduce){.spinner{animation:none}}
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>转转 Design Lint</title><style>:root {
+  color-scheme: light;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 12px;
+  color: var(--ink);
+  background: var(--canvas);
+  --ink: #262121;
+  --muted: #6f6365;
+  --canvas: #f7f5f4;
+  --panel: #fff;
+  --surface: #f5f1f0;
+  --hover: #efeae8;
+  --line: #e7dfdd;
+  --accent: #ba1330;
+  --primary: #d70b2f;
+  --primary-hover: #bb0929;
+  --accent-soft: #ffedf0;
+  --good: #21674e;
+  --good-soft: #eaf6ef;
+  --warn: #875719;
+  --warn-soft: #fcf1dd;
+  --ring: #2469d1;
+  --radius: 12px;
+}
+
+.figma-dark {
+  color-scheme: dark;
+  --ink: #f4eded;
+  --muted: #bfb1b3;
+  --canvas: #211e20;
+  --panel: #2c2729;
+  --surface: #342e30;
+  --hover: #3d3437;
+  --line: #493e41;
+  --accent: #ffa1b1;
+  --primary: #d70b2f;
+  --primary-hover: #e11338;
+  --accent-soft: #482a33;
+  --good: #9edbc0;
+  --good-soft: #263d33;
+  --warn: #f2c789;
+  --warn-soft: #473727;
+  --ring: #8ab7ff;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+button, input, select, textarea { font: inherit; color: inherit; }
+button, select, summary { cursor: pointer; }
+button, select {
+  min-height: 32px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--panel);
+}
+button { font-weight: 550; }
+button:not(:disabled):hover, select:not(:disabled):hover { background-color: var(--surface); }
+:disabled { opacity: .55; cursor: default; }
+:where(button, input, select, textarea, summary, a, #issue-panel):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+input[type="checkbox"], input[type="radio"] {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  flex: none;
+  accent-color: var(--primary);
+}
+
+.primary {
+  border-color: transparent;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 650;
+}
+.primary:not(:disabled):hover { background-color: var(--primary-hover); }
+.text-button {
+  min-height: 26px;
+  padding: 3px 5px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+}
+.text-button:not(:disabled):hover { color: var(--ink); }
+
+.app-header, .app-footer {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  background: var(--panel);
+  padding-inline: 16px;
+}
+.app-header {
+  min-height: 56px;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.brand strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 700;
+}
+.brand-icon {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 9px;
+  background: var(--primary);
+}
+.brand-icon::before, .brand-icon::after {
+  position: absolute;
+  content: "";
+}
+.brand-icon::before {
+  inset: 6px;
+  border: 1px solid #ffffff80;
+  border-radius: 4px;
+}
+.brand-icon::after {
+  width: 8px;
+  height: 4px;
+  top: 10px;
+  left: 10px;
+  transform: rotate(-45deg);
+  border: solid #fff;
+  border-width: 0 0 2px 2px;
+}
+.header-tools {
+  display: flex;
+  gap: 2px;
+  flex: none;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--surface);
+}
+.header-tools button {
+  min-height: 27px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  padding: 3px 8px;
+  font-size: 11px;
+}
+.header-tools button:not(:disabled):hover { background-color: var(--hover); color: var(--ink); }
+.header-tools button.active {
+  border-color: var(--line);
+  background: var(--panel);
+  color: var(--ink);
+}
+main { flex: 1; min-height: 0; overflow: auto; padding: 14px 16px 20px; }
+.app-footer {
+  min-height: 35px;
+  gap: 7px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 10px;
+}
+#footer-status, .version {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.version { font-size: inherit; }
+.app-footer a { margin-left: auto; flex: none; color: var(--muted); text-decoration: none; }
+.app-footer a:hover { color: var(--accent); }
+.status-dot { width: 6px; height: 6px; flex: none; border-radius: 50%; background: var(--good); }
+
+.scope-panel {
+  position: relative;
+  padding: 16px;
+  overflow: hidden;
+  border: 1px solid #563339;
+  border-radius: 16px;
+  background: radial-gradient(ellipse at 95% 0%, #563039 0%, transparent 62%), #211a1d;
+  color: #fff5f6;
+  --hero-muted: #dfc6cb;
+  --hero-line: #684b52;
+  --ring: #ffc0cd;
+}
+.scope-heading { position: relative; z-index: 1; min-width: 0; margin: 1px 92px 12px 0; }
+.scope-heading h1 { margin: 0; font-size: 25px; line-height: 1.2; letter-spacing: .025em; font-weight: 720; }
+#page-name {
+  margin: 5px 0 0;
+  color: var(--hero-muted);
+  font-size: 11px;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#page-name:empty { display: none; }
+.scope-art {
+  position: absolute;
+  width: 103px;
+  height: 74px;
+  top: 0;
+  right: 13px;
+  background-image:
+    linear-gradient(to right, #fda2b017 1px, transparent 1px),
+    linear-gradient(to bottom, #fda2b017 1px, transparent 1px);
+  background-size: 14px 14px;
+  mask-image: linear-gradient(#000 75%, transparent);
+  pointer-events: none;
+}
+.art-back, .art-front {
+  position: absolute;
+  width: 39px;
+  height: 47px;
+  top: 15px;
+  left: 40px;
+  border: 1px solid #ee97a6;
+  border-radius: 5px;
+  transform: rotate(13deg);
+}
+.art-back { left: 52px; top: 16px; opacity: .42; transform: rotate(25deg); }
+.art-front {
+  display: grid;
+  align-content: center;
+  gap: 6px;
+  padding: 7px;
+  background: linear-gradient(146deg, #7c4855, #34252b);
+  box-shadow: 0 2px 12px #150e1466;
+}
+.art-front i { display: flex; align-items: center; gap: 4px; }
+.art-front i::before, .art-front i::after { content: ""; background: #e8a0ad; }
+.art-front i::before { width: 4px; height: 4px; border-radius: 1px; }
+.art-front i::after { width: 12px; height: 1px; border-radius: 1px; opacity: .65; }
+.art-line {
+  position: absolute;
+  top: 44px;
+  left: 8px;
+  width: 89px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ff8297, #ff8297);
+  box-shadow: 0 0 10px #ff5575b0;
+}
+.art-line::after {
+  position: absolute;
+  right: 0;
+  top: -1px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ffb5c1;
+  content: "";
+}
+
+.scope-content { position: relative; }
+.scope-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--hero-muted);
+}
+.scope-row { display: flex; gap: 8px; }
+.scope-row select {
+  flex: 1;
+  min-width: 0;
+  min-height: 37px;
+  color-scheme: dark;
+  border-color: var(--hero-line);
+  background-color: #3a2c31;
+  color: inherit;
+  padding-inline: 10px;
+}
+.scope-row select:not(:disabled):hover { background-color: #45343a; }
+.scope-row .primary {
+  min-width: 0;
+  padding-inline: 12px;
+  flex: 0 0 auto;
+  min-height: 37px;
+}
+.scope-row .primary::after { content: "→"; margin-left: 8px; color: #ffe1e6; }
+.scope-status { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; margin-top: 6px; }
+.scope-status .hint { flex: 1; min-width: 0; }
+.scope-panel .hint { margin: 0; color: var(--hero-muted); overflow-wrap: anywhere; }
+.scope-panel .text-button { color: #ffd2db; white-space: nowrap; padding: 0 2px; min-height: 22px; }
+.scope-panel .text-button:not(:disabled):hover, .quick-actions button:not(:disabled):hover { background-color: #52383f; color: #fff; }
+#scope-change-note { margin-top: 4px; }
+.quick-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.quick-actions button {
+  min-height: 27px;
+  border-color: var(--hero-line);
+  background: #3b2a30;
+  color: #ffe9ec;
+  padding: 3px 9px;
+  font-size: 11px;
+}
+#cancel { margin-left: auto; }
+.scope-panel .action-hint { margin-top: 7px; }
+#check-view:has(#results:not([hidden])) .scope-panel { padding-block: 10px; }
+#check-view:has(#results:not([hidden])) .scope-heading { display: flex; align-items: baseline; gap: 8px; margin: 0 0 6px; }
+#check-view:has(#results:not([hidden])) .scope-heading h1 { flex: none; font-size: 15px; }
+#check-view:has(#results:not([hidden])) #page-name { margin: 0 0 0 auto; }
+#check-view:has(#results:not([hidden])) .scope-art { display: none; }
+#check-view:has(#results:not([hidden])) .scope-content { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 5px 6px; }
+#check-view:has(#results:not([hidden])) .scope-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#check-view:has(#results:not([hidden])) :is(.scope-row, .scope-status, #scope-change-note) { grid-column: 1 / -1; margin: 0; }
+#check-view:has(#results:not([hidden])) .quick-actions { margin: 0; }
+#check-view:has(#results:not([hidden])) .scope-panel .action-hint { max-width: 100px; margin: 0; text-align: right; }
+
+.hint { margin: 7px 0 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+.library-panel {
+  margin-top: 9px;
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--panel);
+}
+.library-row { display: flex; align-items: center; gap: 4px 7px; flex-wrap: wrap; color: var(--muted); font-size: 10px; }
+.library-row > span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 3px 6px;
+  border-radius: 5px;
+  overflow-wrap: anywhere;
+  background: var(--surface);
+}
+.library-row > span::before { content: ""; flex: none; width: 5px; height: 5px; border-radius: 50%; background: currentColor; align-self: center; }
+.library-row > span:is([data-state="connected"], [data-state="ready"]) { background: var(--good-soft); color: var(--good); }
+.library-row > span:is([data-state="cached"], [data-state="missing"], [data-state="empty"], [data-state="unavailable"], [data-state="error"], [data-state="disabled"]) { background: var(--warn-soft); color: var(--warn); }
+.library-row button { margin-left: auto; }
+#library-help { margin: 2px 5px 5px; overflow-wrap: anywhere; }
+
+.welcome {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 24px 10px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  text-align: center;
+}
+.welcome-icon {
+  position: relative;
+  display: grid;
+  place-content: center;
+  gap: 4px;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 3px;
+  border-radius: 13px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.welcome-icon::before { position: absolute; inset: 10px 12px; border: 1px solid currentColor; border-radius: 3px; content: ""; }
+.welcome-icon i { width: 8px; height: 1px; border-radius: 1px; background: currentColor; }
+.welcome-icon i:last-child { width: 5px; }
+.welcome h2 { margin: 0; font-size: 14px; line-height: 1.35; }
+.welcome p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+
+#results { margin-top: 11px; }
+.results-overview { padding: 9px 10px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+.summary strong { display: block; font-size: 15px; font-weight: 700; line-height: 1.3; }
+.summary p { margin: 3px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.results-overview:has(.good) { border-color: var(--good); background: var(--good-soft); color: var(--good); }
+.results-overview:has(.partial) { border-color: var(--warn); background: var(--warn-soft); color: var(--warn); }
+.summary:is(.good, .partial) p { color: inherit; }
+.repair-summary { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; color: var(--muted); font-size: 10px; }
+.repair-summary span { padding: 3px 5px; border-radius: 5px; background: var(--surface); }
+.repair-summary b { color: var(--ink); font-size: 11px; font-variant-numeric: tabular-nums; }
+
+.category-tabs {
+  display: flex;
+  align-items: stretch;
+  overflow-x: auto;
+  margin-top: 8px;
+  border-bottom: 1px solid var(--line);
+  scrollbar-width: thin;
+}
+.category-tabs button {
+  flex: 1 0 auto;
+  min-width: 0;
+  padding: 6px 5px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+  white-space: nowrap;
+  font-size: 11px;
+}
+.category-tabs button[aria-selected="true"] { border-bottom-color: var(--primary); color: var(--accent); }
+.category-tabs button:focus-visible { outline-offset: -3px; }
+.category-tabs button span { margin-left: 2px; font-size: 10px; font-variant-numeric: tabular-nums; }
+
+.filter-row { display: flex; align-items: center; gap: 8px; margin-top: 9px; }
+.search {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 34px;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--panel);
+  color: var(--muted);
+}
+.search:focus-within { outline: 2px solid var(--ring); outline-offset: 1px; }
+.search-icon { position: relative; width: 10px; height: 10px; flex: none; border: 1px solid currentColor; border-radius: 50%; }
+.search-icon::after {
+  position: absolute;
+  right: -3px;
+  bottom: -2px;
+  width: 4px;
+  height: 1px;
+  transform: rotate(45deg);
+  background: currentColor;
+  content: "";
+}
+.search input { width: 100%; min-width: 0; border: 0; padding: 0; outline: none; background: transparent; color: var(--ink); }
+input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
+.focus-toggle { display: flex; align-items: center; gap: 5px; white-space: nowrap; font-size: 11px; }
+.focus-toggle:has(input:disabled) { opacity: .6; }
+.type-count-hint { margin: 6px 0; font-size: 10px; }
+.list-toolbar, .repair-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+.list-toolbar > div { display: flex; gap: 2px; }
+.list-toolbar .active { color: var(--ink); background: var(--panel); border-color: var(--line); }
+.list-toolbar span, .repair-toolbar button span { margin-left: 2px; font-variant-numeric: tabular-nums; }
+.batch-tools, .report-details {
+  margin: 8px 0;
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 11px;
+}
+:is(.batch-tools, .report-details, .issue-actions details) > summary { padding: 3px 0; }
+.batch-tools:not([open]) { margin: 4px 0; padding: 0 2px; border-color: transparent; background: transparent; }
+.repair-toolbar { margin-top: 5px; flex-wrap: wrap; }
+.repair-toolbar label { display: flex; gap: 6px; align-items: center; }
+.repair-toolbar button { color: var(--accent); }
+.issue-list { display: grid; gap: 7px; }
+.issue-card {
+  min-width: 0;
+  padding: 10px 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  overflow-wrap: anywhere;
+}
+.issue-header { display: flex; align-items: flex-start; gap: 7px; }
+.issue-header h3 { flex: 1; margin: 1px 0 0; font-size: 12px; font-weight: 650; line-height: 1.5; }
+.issue-header input { display: none; margin-top: 3px; }
+.batch-tools[open] ~ #issue-panel .issue-header input { display: block; }
+.severity-tag { flex: none; align-self: start; padding: 3px 6px; border-radius: 5px; background: var(--accent-soft); color: var(--accent); font-size: 10px; line-height: 1.25; }
+.severity-tag.warning { background: var(--warn-soft); color: var(--warn); }
+.layer-button {
+  display: block;
+  max-width: 100%;
+  min-height: 25px;
+  margin: 2px 0 0;
+  border: 0;
+  padding: 2px 4px;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 11px;
+}
+.group-reason { display: none; }
+.issue-value { margin: 4px 0 0; padding: 6px 7px; border-radius: 6px; background: var(--surface); color: var(--muted); font-size: 11px; line-height: 1.5; }
+.swatch { display: inline-block; vertical-align: -1px; width: 11px; height: 11px; margin-right: 5px; border: 1px solid #0003; border-radius: 3px; }
+.issue-actions { display: flex; align-items: center; gap: 4px; margin-top: 6px; }
+.issue-actions button, .feedback-actions button, .feedback-layer, .cleanup-item button {
+  min-height: 25px;
+  padding: 3px 6px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+  text-align: left;
+  font-size: 11px;
+}
+.issue-actions .repair-link, .feedback-actions button { color: var(--accent); background: var(--accent-soft); }
+.issue-actions .repair-link:not(:disabled):hover, .feedback-actions button:not(:disabled):hover { color: var(--accent); box-shadow: inset 0 0 0 1px currentColor; }
+.issue-actions details { margin-left: auto; color: var(--muted); font-size: 11px; }
+.issue-actions:has(details[open]) { flex-wrap: wrap; }
+.issue-actions details[open] { width: 100%; }
+.issue-detail { margin-top: 4px; padding: 8px; border-radius: 6px; background: var(--surface); line-height: 1.65; }
+.group-layers { display: flex; flex-direction: column; gap: 4px; max-height: 180px; overflow: auto; margin-top: 6px; }
+.group-layers button:not(:disabled):hover { background: var(--hover); }
+.empty-list { padding: 22px 8px; border: 1px dashed var(--line); border-radius: 9px; background: var(--panel); text-align: center; color: var(--muted); font-size: 11px; line-height: 1.7; }
+.load-more { width: 100%; margin-top: 7px; font-size: 11px; }
+.report-details { margin-top: 12px; }
+.report-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px; margin-top: 6px; }
+.report-row button { font-size: 11px; }
+.coverage { margin-top: 7px; line-height: 1.65; overflow-wrap: anywhere; }
+
+.progress, .note { padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--muted); font-size: 11px; line-height: 1.65; }
+.progress { display: flex; align-items: center; gap: 7px; margin: 9px 0; }
+.spinner {
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--line);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+#repair-feedback { margin-top: 9px; overflow-wrap: anywhere; }
+#repair-feedback strong { color: var(--ink); font-size: 13px; }
+#repair-feedback[data-state="success"] { border-left: 3px solid var(--good); }
+#repair-feedback[data-state="error"] { border-left: 3px solid var(--primary); }
+.feedback-counts { margin: 4px 0; color: var(--ink); }
+#repair-feedback details { margin-top: 6px; }
+#repair-feedback details > div { margin-top: 5px; }
+.feedback-actions { display: flex; flex-wrap: wrap; gap: 5px; }
+.feedback-actions:not(:empty) { margin-top: 6px; }
+.feedback-undo { margin-top: 3px; }
+
+.section-title { display: flex; justify-content: space-between; align-items: center; gap: 7px; margin: 2px 0 12px; }
+.section-title h2 { margin: 0; font-size: 21px; line-height: 1.3; }
+.section-title button { flex: none; color: var(--muted); font-size: 11px; }
+.settings-card {
+  margin-bottom: 9px;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.settings-card h3 { margin: 0 0 5px; font-size: 13px; }
+.settings-card > p { margin-bottom: 7px; }
+.settings-card label { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 0; }
+.settings-card label + label { border-top: 1px solid var(--line); }
+.settings-card label:last-child { padding-bottom: 2px; }
+.settings-card strong { display: block; font-weight: 600; }
+.settings-card small { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.settings-card .scale-label { display: block; }
+.scale-label select { width: 100%; margin-top: 7px; }
+.settings-card .text-button { color: var(--accent); }
+.full { width: 100%; margin: 3px 0 7px; }
+#spec-view > p.hint { margin-bottom: 8px; }
+.spec-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 7px; margin: 17px 0 8px; }
+.spec-heading h3 { margin: 0; font-size: 13px; }
+.spec-heading span { font-size: 11px; color: var(--muted); }
+.spec-section-link { color: var(--accent); font-size: 11px; text-decoration: none; }
+.spec-section-link:hover { text-decoration: underline; }
+.token-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+.spec-text-colors { margin-top: 5px; }
+.token-item { display: flex; align-items: center; gap: 6px; padding: 6px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel); overflow-wrap: anywhere; }
+.token-swatch { width: 21px; height: 21px; flex: none; border: 1px solid var(--line); border-radius: 5px; }
+.token-item strong { display: block; font-size: 11px; font-weight: 550; }
+.token-item small { display: block; margin-top: 3px; font-size: 10px; color: var(--muted); }
+.spec-values { margin: 0; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--muted); font-size: 11px; line-height: 1.7; }
+.spec-values b { color: var(--ink); font-weight: 600; }
+.spec-values p { margin: 0; }
+.spec-values p + p { margin-top: 7px; padding-top: 7px; border-top: 1px solid var(--line); }
+ul.spec-values { padding-left: 25px; }
+.spec-values + .note { margin-top: 6px; }
+.spec-pill { display: inline-block; margin: 0 4px 6px 0; padding: 4px 6px; border: 1px solid var(--line); border-radius: 5px; background: var(--panel); font-size: 11px; }
+.spec-source { display: inline-block; margin-top: 12px; color: var(--accent); text-decoration: none; }
+.spec-source:hover { text-decoration: underline; }
+
+#toast {
+  position: fixed;
+  z-index: 10;
+  right: 16px;
+  bottom: 44px;
+  left: 16px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: #30252a;
+  color: #fff;
+  font-size: 11px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+dialog {
+  width: 370px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 24px);
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 0 14px 44px #21151a45;
+}
+dialog::backdrop { background: #21151a82; }
+dialog h3 { margin: 0 0 7px; font-size: 16px; font-weight: 700; }
+dialog p { margin: 6px 0 8px; color: var(--muted); font-size: 11px; line-height: 1.65; overflow-wrap: anywhere; }
+dialog textarea { width: 100%; min-height: 80px; padding: 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); resize: vertical; }
+.dialog-actions { display: flex; flex-shrink: 0; justify-content: flex-end; gap: 6px; padding-top: 12px; }
+.candidate-label { display: flex; align-items: flex-start; gap: 7px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 11px; }
+.candidate-label small { color: var(--muted); }
+:is(#repair-dialog, #cleanup-dialog)[open] { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+.repair-dialog-header { flex-shrink: 0; padding: 13px 14px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.repair-dialog-header label { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 550; }
+#repair-items, #cleanup-items { overflow: auto; min-height: 42px; padding: 8px 13px; }
+.repair-item { padding: 10px 9px; border: 1px solid var(--line); border-radius: 8px; overflow-wrap: anywhere; }
+.repair-item + .repair-item { margin-top: 6px; }
+.repair-item-title, .repair-radio { display: flex; align-items: flex-start; gap: 6px; }
+.repair-item-title strong { font-weight: 650; }
+.repair-before, .repair-detail, .repair-note { margin-top: 4px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.repair-options { margin-top: 6px; font-size: 11px; }
+.repair-options summary { padding: 6px 7px; border-radius: 6px; background: var(--surface); }
+.repair-option-list { display: grid; max-height: 180px; overflow: auto; padding: 4px 6px 0; }
+.repair-option-list:empty { display: none; }
+.repair-radio { padding: 5px 0; }
+:is(#repair-dialog, #cleanup-dialog) > .dialog-actions { padding: 9px 13px; border-top: 1px solid var(--line); }
+.cleanup-category { padding: 3px 0 5px; }
+.cleanup-category + .cleanup-category { border-top: 1px solid var(--line); padding-top: 8px; }
+.cleanup-category-title { display: flex; align-items: center; gap: 6px; }
+.cleanup-category-title span { margin-left: auto; color: var(--muted); font-size: 11px; }
+.cleanup-category > .hint { margin: 4px 0; }
+.cleanup-item { display: flex; align-items: flex-start; gap: 7px; padding: 6px; margin-top: 5px; border: 1px solid var(--line); border-radius: 6px; }
+.cleanup-item > input { margin-top: 2px; }
+.cleanup-item > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.cleanup-item strong { display: block; font-weight: 600; }
+.cleanup-item small { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; line-height: 1.45; }
+.cleanup-path { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+@media (max-width: 340px) {
+  .app-header, .app-footer, main { padding-inline: 10px; }
+  .header-tools button { padding-inline: 5px; }
+  .scope-panel { padding: 12px; }
+  .scope-row .primary { padding-inline: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation: none; }
+}
 </style></head>
 <body>
-<header><div class="brand"><span class="brand-icon">✓</span><strong>转转 Design Lint</strong></div><div class="header-tools"><button data-tab="spec">规范</button><button data-tab="settings">设置</button></div></header>
+<header class="app-header">
+  <div class="brand"><span class="brand-icon" aria-hidden="true"></span><strong>转转 Design Lint</strong></div>
+  <nav class="header-tools" aria-label="插件页面">
+    <button type="button" data-tab="check" class="active" aria-current="page">检查</button>
+    <button type="button" data-tab="spec">规范</button>
+    <button type="button" data-tab="settings">设置</button>
+  </nav>
+</header>
 <main>
 <section id="check-view">
-  <div class="scope-panel"><div class="eyebrow">交付检查 <span id="page-name"></span></div><div class="scope-row"><select id="scope" aria-label="检查范围"><option value="selection">选中图层</option><option value="page">当前页面</option></select><button id="scan" class="primary">开始检查</button><button id="cancel" hidden>取消</button></div><p class="hint" id="selection-hint">在 Figma 中选择要交付的设计稿</p></div>
-  <div class="quick-actions"><button id="auto-repair" disabled><span>✦</span> 一键修复</button><button id="cleanup"><span>⌫</span> 清理图层</button></div>
-  <p class="hint action-hint">明确匹配的项目直接修复；清理前可预览删除范围。</p>
+  <div class="scope-panel">
+    <div class="scope-heading">
+      <h1>交付走查</h1>
+      <p id="page-name"></p>
+    </div>
+    <div class="scope-art" aria-hidden="true"><span class="art-back"></span><span class="art-front"><i></i><i></i><i></i></span><span class="art-line"></span></div>
+    <div class="scope-content">
+      <label for="scope" class="scope-label">检查范围</label>
+      <div class="scope-row"><select id="scope"><option value="selection">选中图层</option><option value="page">当前页面</option></select><button id="auto-repair" class="primary">检查并修复</button></div>
+      <div class="scope-status"><p class="hint" id="selection-hint">在 Figma 中选择要交付的设计稿</p><button id="update-scope" class="text-button" hidden>更新检查范围</button></div>
+      <p id="scope-change-note" class="hint" hidden></p>
+      <div class="quick-actions"><button id="scan">仅检查</button><button id="cleanup">清理图层</button><button id="cancel" hidden>取消</button></div>
+      <p class="hint action-hint" id="action-hint">核对文字、圆角和团队样式。</p>
+    </div>
+  </div>
+  <div class="library-panel" role="status" aria-live="polite">
+    <div class="library-row"><span id="color-library-state" data-state="loading">颜色库读取中</span><span id="team-text-state" data-state="loading">文字样式读取中</span><button id="retry-library" class="text-button">重试</button></div>
+    <p id="library-help" class="hint" hidden></p>
+  </div>
   <div id="scan-progress" class="progress" hidden><span class="spinner"></span><span id="progress-text">正在检查图层…</span></div>
-  <div id="repair-feedback" class="note" hidden></div>
-  <div id="welcome" class="welcome"><span class="welcome-check">✓</span><h1>交付前，检查一次</h1><p>文字样式 · 颜色关联 · 规范核对<br>找到问题，定位图层，直接修复。</p></div>
+  <div id="repair-feedback" class="note" role="status" aria-live="polite" hidden></div>
+  <div id="welcome" class="welcome"><span class="welcome-icon" aria-hidden="true"><i></i><i></i><i></i></span><h2>等待检查</h2><p>使用「仅检查」可先查看问题和修复数量。</p></div>
   <div id="results" hidden>
-    <div id="summary" class="summary"></div>
-    <div class="stats"><button data-filter="all" class="active">全部 <span id="count-all">0</span></button><button data-filter="text">文字 <span id="count-text">0</span></button><button data-filter="color">颜色 <span id="count-color">0</span></button><button data-filter="radius">圆角 <span id="count-radius">0</span></button></div>
-    <div class="filter-row"><label class="search"><span>⌕</span><input id="search" placeholder="搜索图层、问题、颜色值" aria-label="搜索检查结果"></label><select id="severity" aria-label="问题级别"><option value="all">全部级别</option><option value="error">待修复</option><option value="warning">待核对</option></select></div>
+    <div class="results-overview">
+      <div id="summary" class="summary"></div>
+      <div id="repair-summary" class="repair-summary" role="status" aria-live="polite" hidden></div>
+    </div>
+    <div id="category-tabs" class="category-tabs" role="tablist" aria-label="问题类型" aria-describedby="category-count-hint">
+      <button id="category-all" role="tab" aria-selected="true" aria-controls="issue-panel" tabindex="0" data-category="all">全部 <span>0</span></button>
+      <button id="category-text" role="tab" aria-selected="false" aria-controls="issue-panel" tabindex="-1" data-category="text">文字 <span>0</span></button>
+      <button id="category-fill" role="tab" aria-selected="false" aria-controls="issue-panel" tabindex="-1" data-category="fill">颜色 <span>0</span></button>
+      <button id="category-stroke" role="tab" aria-selected="false" aria-controls="issue-panel" tabindex="-1" data-category="stroke">描边 <span>0</span></button>
+      <button id="category-radius" role="tab" aria-selected="false" aria-controls="issue-panel" tabindex="-1" data-category="radius">圆角 <span>0</span></button>
+      <button id="category-layout" role="tab" aria-selected="false" aria-controls="issue-panel" tabindex="-1" data-category="layout">布局 <span>0</span></button>
+    </div>
+    <div class="filter-row"><label class="search"><span class="search-icon" aria-hidden="true"></span><input id="search" placeholder="搜索图层、问题、颜色值" aria-label="搜索检查结果"></label><label class="focus-toggle"><input id="focus-only" type="checkbox" checked> 只看重点</label></div>
+    <p id="category-count-hint" class="hint type-count-hint">各类型仅统计重点问题</p>
     <div class="list-toolbar"><div><button id="show-open" class="text-button active">待处理 <span id="open-count"></span></button><button id="show-ignored" class="text-button">已忽略 <span id="ignored-count"></span></button></div><button id="select-visible" class="text-button">定位筛选结果</button></div>
-    <div class="repair-toolbar"><label><input id="select-repairs" type="checkbox"> 选择筛选结果</label><button id="repair-selected">修复所选 <span id="repair-count">0</span></button></div>
-    <div id="issue-list" class="issue-list"></div>
+    <details class="batch-tools"><summary>批量选择</summary><div class="repair-toolbar"><label><input id="select-repairs" type="checkbox"> 选择筛选结果</label><button id="repair-selected">修复所选 <span id="repair-count">0</span></button></div></details>
+    <div id="issue-panel" role="tabpanel" aria-labelledby="category-all" tabindex="0"><div id="issue-list" class="issue-list"></div><button id="load-more" class="load-more" hidden>显示更多问题</button></div>
     <details class="report-details"><summary>检查范围与导出报告</summary><div class="report-row"><span id="scan-meta"></span><div><button id="export-json">JSON 报告</button><button id="export-csv">CSV 报告</button></div></div>
     <div id="coverage" class="coverage"></div></details>
   </div>
@@ -25,17 +707,24 @@
 <section id="spec-view" hidden></section>
 <section id="settings-view" hidden>
   <div class="section-title"><h2>检查设置</h2><button data-tab="check">返回检查</button></div>
+  <div class="settings-card"><h3>团队样式</h3><p id="text-library-status" class="hint">尚未读取团队文字样式</p><button id="sync-text-library" type="button">同步本文件团队样式</button><p class="hint">本页已用的团队样式自动识别。首次使用文字库，可先在本页应用一次，或在库源文件同步已发布样式。</p></div>
+  <div class="settings-card"><h3>已记住的修复选择</h3><p id="mapping-status" class="hint">尚未记住手动选择</p><button id="clear-mappings" type="button" class="text-button" disabled>清除已记住的选择</button><p class="hint">同一检查范围内，相同条件复用你确认的团队样式；清除后重新选择。</p></div>
   <form id="settings-form">
     <div class="settings-card"><h3>检查内容</h3>
-      <label><div><strong>文字样式</strong><small>逐段检查混合文字，找出未套用样式的区间</small></div><input type="checkbox" name="text"></label>
+      <label><div><strong>文字样式</strong><small>逐段核对样式关联、字号、行高和字重</small></div><input type="checkbox" name="text"></label>
       <label><div><strong>填充颜色</strong><small>检查每层填充的颜色样式或变量关联</small></div><input type="checkbox" name="fill"></label>
       <label><div><strong>描边颜色</strong><small>检查每层描边的颜色样式或变量关联</small></div><input type="checkbox" name="stroke"></label>
-      <label><div><strong>圆角规范</strong><small>分别核对四个角；直角 0 允许通过</small></div><input type="checkbox" name="radius"></label>
+      <label><div><strong>圆角规范</strong><small>按可识别的组件类型和尺寸逐角核对</small></div><input type="checkbox" name="radius"></label>
     </div>
     <div class="settings-card"><h3>团队规范</h3>
-      <label><div><strong>核对规范数值</strong><small>颜色、透明度、字号、字体、价格字形和圆角</small></div><input type="checkbox" name="checkSpec"></label>
+      <label><div><strong>核对规范数值</strong><small>按 Figma 源稿核对文字和圆角，并检查团队颜色关联</small></div><input type="checkbox" name="checkSpec"></label>
       <label><div><strong>语义颜色建议</strong><small>基础色引用与明显的文字 / 描边用途提醒</small></div><input type="checkbox" name="semanticHints"></label>
-      <label class="scale-label"><div><strong>规范数值标尺</strong><small>规范未确认 1× / 2×；默认使用原始值</small></div><select name="scale"><option value="1">Figma 原始值</option><option value="0.5">原始值 × 0.5</option></select></label>
+      <label class="scale-label"><div><strong>文字与圆角标尺</strong><small>Figma 源稿采用 2×，375px 逻辑稿请选择 1×</small></div><select name="scale"><option value="1">2× 稿 · 使用源稿数值</option><option value="0.5">1× 稿 · 源稿数值减半</option></select></label>
+    </div>
+    <div class="settings-card"><h3>布局辅助工具</h3>
+      <label><div><strong>间距与触控核对</strong><small>按旧版辅助基线检查自动布局间距和原型触控区域</small></div><input type="checkbox" name="layout"></label>
+      <label><div><strong>卡片自动布局</strong><small>启用辅助核对后，可将结构明确的卡片转换为自动布局</small></div><input type="checkbox" name="autoLayout"></label>
+      <label class="scale-label"><div><strong>辅助工具 dp 换算</strong><small>按项目平台和设计稿倍率选择</small></div><select name="dpScale"><option value="1">1dp = 1 Figma 单位（1×）</option><option value="2">1dp = 2 Figma 单位（2×）</option></select></label>
     </div>
     <div class="settings-card"><h3>检查范围与更新</h3>
       <label><div><strong>包含隐藏图层</strong><small>同时检查隐藏图层及其子图层</small></div><input type="checkbox" name="includeHidden"></label>
@@ -46,15 +735,38 @@
     <button type="submit" class="primary full">保存设置</button>
     <button id="clear-ignored" type="button" class="text-button full">恢复本页面全部已忽略问题</button>
   </form>
-  <div class="note">检查在本地运行。规范来自已核实的变量快照，尚未定义的行高、间距、组件状态等需要人工验收。忽略记录保存在当前 Figma 页面中。</div>
+  <div class="note">检查在本地运行。栅格、提示和组件用途按 Figma 源稿人工核对。忽略记录保存在当前 Figma 页面中。</div>
 </section>
 </main>
-<footer><span class="status-dot"></span><span id="footer-status">交付前，检查一次</span><a id="spec-link" target="_blank" rel="noopener noreferrer">查看规范 ↗</a></footer>
+<footer class="app-footer"><span class="status-dot" aria-hidden="true"></span><span id="footer-status">本地检查</span><small class="version">v2.6.1</small><a id="spec-link" target="_blank" rel="noopener noreferrer">查看规范 ↗</a></footer>
 <div id="toast" role="status" hidden></div>
 <dialog id="issue-dialog"><form id="dialog-form"><div id="dialog-content"></div><div class="dialog-actions"><button id="dialog-close" type="button">取消</button><button id="dialog-submit" type="submit" class="primary">确认</button></div></form></dialog>
-<dialog id="repair-dialog"><div class="repair-dialog-header"><h3>选择修复目标</h3><p>选择符合用途的目标值，应用后自动复查。</p><label><input id="auto-repairs" type="checkbox"> 选中可直接修复的项目</label></div><div id="repair-items"></div><div class="dialog-actions"><button id="repair-close">取消</button><button id="repair-apply" class="primary" disabled>应用修复</button></div></dialog>
-<dialog id="cleanup-dialog"><div class="repair-dialog-header"><h3>清理图层</h3><p>空文字、空分组、隐藏图层。删除包含子图层，可在 Figma 撤销。</p><p id="cleanup-meta"></p><label><input id="cleanup-all" type="checkbox" checked> 全选</label></div><div id="cleanup-items"></div><div class="dialog-actions"><button id="cleanup-close">取消</button><button id="cleanup-apply" class="primary" disabled>删除所选</button></div></dialog>
-<script>"use strict";(()=>{var se=Object.defineProperty,ie=Object.defineProperties;var ae=Object.getOwnPropertyDescriptors;var O=Object.getOwnPropertySymbols;var re=Object.prototype.hasOwnProperty,oe=Object.prototype.propertyIsEnumerable;var P=(e,t,s)=>t in e?se(e,t,{enumerable:!0,configurable:!0,writable:!0,value:s}):e[t]=s,$=(e,t)=>{for(var s in t||(t={}))re.call(t,s)&&P(e,s,t[s]);if(O)for(var s of O(t))oe.call(t,s)&&P(e,s,t[s]);return e},F=(e,t)=>ie(e,ae(t));var _={text:!0,fill:!0,stroke:!0,radius:!0,checkSpec:!0,semanticHints:!0,includeHidden:!1,includeLocked:!1,includeVectors:!0,live:!0,scale:1};var T="https://zhuanspirit.feishu.cn/wiki/E3cHw2PV0iEMR4kCdOTcYLPqn5e",M="2026-10-13",le=[["\u54C1\u724C/\u7EA2","#FF0F27"],["\u54C1\u724C/\u6D45\u7EA2","#FFF2F2"],["\u4E2D\u6027\u8272/\u5F3A","#111111"],["\u4E2D\u6027\u8272/\u6B21\u7EA7","#666666"],["\u4E2D\u6027\u8272/\u4E09\u7EA7","#999999"],["\u4E2D\u6027\u8272/\u5F31","#BBBBBB"],["\u4E2D\u6027\u8272/\u767D","#FFFFFF"],["\u4E2D\u6027\u8272/\u9875\u9762\u80CC\u666F","#F8F8F8"],["\u4E2D\u6027\u8272/\u5206\u5272\u7EBF","#F0F0F0"],["\u4E2D\u6027\u8272/\u63CF\u8FB9","#D8D8D8"],["\u4E2D\u6027\u8272/\u8499\u5C42-70","#111111",.7],["\u53CD\u9988/\u8B66\u793A","#FFA628"],["\u53CD\u9988/\u8B66\u793A\u80CC\u666F","#FFFAED"],["\u53CD\u9988/\u6210\u529F","#72D954"],["\u94FE\u63A5/\u9ED8\u8BA4","#42A0FF"],["\u94FE\u63A5/\u80CC\u666F","#ECF5FF"]].map(([e,t,s])=>({name:String(e),hex:String(t),alpha:Number(s!=null?s:1)})),V=[["\u54C1\u724C/\u4E3B\u8272","\u54C1\u724C/\u7EA2"],["\u54C1\u724C/\u80CC\u666F","\u54C1\u724C/\u6D45\u7EA2"],["\u6587\u5B57/\u4E00\u7EA7","\u4E2D\u6027\u8272/\u5F3A"],["\u6587\u5B57/\u4E8C\u7EA7","\u4E2D\u6027\u8272/\u6B21\u7EA7"],["\u6587\u5B57/\u4E09\u7EA7","\u4E2D\u6027\u8272/\u4E09\u7EA7"],["\u6587\u5B57/\u5360\u4F4D","\u4E2D\u6027\u8272/\u5F31"],["\u6587\u5B57/\u7981\u7528","\u4E2D\u6027\u8272/\u5F31"],["\u6587\u5B57/\u767D\u8272","\u4E2D\u6027\u8272/\u767D"],["\u80CC\u666F/\u7070\u8272","\u4E2D\u6027\u8272/\u9875\u9762\u80CC\u666F"],["\u80CC\u666F/\u767D\u8272","\u4E2D\u6027\u8272/\u767D"],["\u8FB9\u6846/\u9ED8\u8BA4","\u4E2D\u6027\u8272/\u63CF\u8FB9"],["\u8FB9\u6846/\u5206\u5272\u7EBF","\u4E2D\u6027\u8272/\u5206\u5272\u7EBF"],["\u8FB9\u6846/\u5F31\u64CD\u4F5C","\u4E2D\u6027\u8272/\u5F31"],["\u8499\u5C42/\u906E\u7F69","\u4E2D\u6027\u8272/\u8499\u5C42-70"],["\u53CD\u9988/\u6210\u529F","\u53CD\u9988/\u6210\u529F"],["\u53CD\u9988/\u8B66\u793A","\u53CD\u9988/\u8B66\u793A"],["\u53CD\u9988/\u8B66\u793A\u80CC\u666F","\u53CD\u9988/\u8B66\u793A\u80CC\u666F"],["\u94FE\u63A5/\u9ED8\u8BA4","\u94FE\u63A5/\u9ED8\u8BA4"],["\u94FE\u63A5/\u80CC\u666F","\u94FE\u63A5/\u80CC\u666F"]].map(([e,t])=>F($({},le.find(s=>s.name===t)),{name:e,primitive:t})),Z=[20,22,24,26,28,30,32,34,36,40],z=[32,40,44,68,72];var Y=[4,8,12,16,24,32,999],G=["radius/xxs","radius/xs","radius/sm","radius/md","radius/lg","radius/xl","radius/pill"];function J(e){return F($({plugin:"\u8F6C\u8F6C Design Lint",version:"2.2.0",spec:{url:T,version:M,source:"\u5185\u90E8\u89C4\u8303\u7684\u5DF2\u53D1\u5E03\u53D8\u91CF\u5FEB\u7167\uFF1B\u975E\u5B8C\u6574\u7EC4\u4EF6\u5E93\u5BA1\u8BA1"}},e),{counts:{errors:e.issues.filter(t=>t.severity==="error").length,warnings:e.issues.filter(t=>t.severity==="warning").length,ignored:e.ignored.length},manualReview:["\u7EC4\u4EF6\u7528\u9014\u4E0E\u72B6\u6001","\u884C\u9AD8\u3001\u5B57\u8DDD\u3001\u6BB5\u843D\u95F4\u8DDD","\u95F4\u8DDD\u4E0E\u5C3A\u5BF8","\u56FE\u6807\u89C4\u8303","\u6697\u8272\u6A21\u5F0F","\u5176\u4ED6\u4E1A\u52A1\u89C4\u8303"]})}function ce(e){let t=String(e!=null?e:"");return(/^[\s]*[=+\-@]/.test(t)||/^[\t\r\n]/.test(t))&&(t="'"+t),'"'+t.replace(/"/g,'""')+'"'}function K(e){var s,i;let t=[["\u8BB0\u5F55\u7C7B\u578B","\u72B6\u6001","\u7EA7\u522B","\u56FE\u5C42","\u8DEF\u5F84","\u95EE\u9898","\u5B9E\u9645\u503C","\u5EFA\u8BAE","\u89C4\u5219","\u56FE\u5C42ID","\u6587\u5B57\u8D77\u70B9","\u6587\u5B57\u7EC8\u70B9","\u5FFD\u7565\u539F\u56E0"]];t.push(["\u68C0\u67E5\u5143\u6570\u636E",e.complete?"\u8BFB\u53D6\u5B8C\u6574":"\u8BFB\u53D6\u4E0D\u5B8C\u6574","",e.pageName,e.scopeNames.join(" / "),"\u68C0\u67E5\u65F6\u95F4",e.at,`\u89C4\u8303 ${M}\uFF1B\u6570\u503C\u6807\u5C3A \xD7 ${e.settings.scale}`]),t.push(["\u8986\u76D6\u8303\u56F4","","","","","\u68C0\u67E5\u8BBE\u7F6E",JSON.stringify(e.settings),e.notices.join("\uFF1B")]);for(let a of[...e.issues,...e.ignored]){let o=e.ignored.find(f=>f.id===a.id);t.push(["\u95EE\u9898",o?"\u5DF2\u5FFD\u7565":"\u5F85\u5904\u7406",a.severity==="error"?"\u5F85\u4FEE\u590D":"\u5F85\u6838\u5BF9",a.nodeName,a.path,a.title,a.actual,a.expected,a.rule,a.nodeId,a.start!==void 0?a.start+1:"",a.end,o==null?void 0:o.ignore.reason])}for(let a of(s=e.repairHistory)!=null?s:[])for(let o of a.entries)t.push(["\u4FEE\u590D\u8BB0\u5F55",o.status==="applied"?"\u5DF2\u4FEE\u6539":o.status==="skipped"?"\u5DF2\u8DF3\u8FC7":"\u5931\u8D25","",o.nodeName,"",(i=o.message)!=null?i:"",o.before,o.after,o.issueId,o.nodeId,"","",a.at]);return"\uFEFF"+t.map(a=>a.map(ce).join(",")).join(`\r
-`)}var n=e=>document.getElementById(e),p=e=>parent.postMessage({pluginMessage:e},"*"),l=e=>String(e!=null?e:"").replace(/[&<>"']/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[t]),I=$({},_),r,B="all",j="all",D="",E=!1,y=[],x=!1,S,q="ignore",Q,w=[],m=new Set,u,de=0,H="",d=!1,g,k=n("cleanup-dialog"),L=n("repair-dialog"),N=n("issue-dialog");function b(e){n("toast").textContent=e,n("toast").hidden=!1,clearTimeout(Q),Q=setTimeout(()=>{n("toast").hidden=!0},5e3)}function h(e){x=e,n("scan-progress").hidden=!e,n("scan").disabled=e,n("cancel").hidden=!e||d,n("cleanup").disabled=e,n("auto-repair").disabled=e||!(r!=null&&r.issues.length);for(let t of["export-json","export-csv","repair-selected","select-visible"])n(t).disabled=e}function U(){for(let[e,t]of Object.entries(I)){let s=document.querySelector(`[name="${e}"]`);s&&(s instanceof HTMLInputElement?s.checked=!!t:s.value=String(t))}}function pe(){n("spec-view").innerHTML=`<div class="section-title"><h2>\u56E2\u961F\u89C4\u8303</h2><button data-tab="check">\u8FD4\u56DE\u68C0\u67E5</button></div><p class="hint">\u5DF2\u53D1\u5E03\u53D8\u91CF\u5FEB\u7167 \xB7 ${M}</p><div class="note">\u6765\u81EA\u5185\u90E8\u89C4\u8303\u7684\u5DF2\u6838\u5B9E\u53D8\u91CF\u6C47\u603B\uFF0C\u5171 73 \u4E2A\u53D8\u91CF\u3002\u5F53\u524D\u5FEB\u7167\u5305\u542B\u989C\u8272\u3001\u5B57\u4F53\u5B57\u53F7\u4E0E\u5706\u89D2\uFF1B\u7EC4\u4EF6\u5E93\u5BA1\u8BA1\u4ECD\u9700\u4EBA\u5DE5\u5B8C\u6210\u3002</div><div class="spec-heading"><h3>\u8BED\u4E49\u989C\u8272</h3><span>19 \u4E2A \xB7 Light</span></div><div class="token-grid">${V.map(e=>`<div class="token-item"><span class="token-swatch" style="background:${e.hex};opacity:${e.alpha}"></span><div><strong>${l(e.name)}</strong><small>${e.hex}${e.alpha<1?` \xB7 ${e.alpha*100}%`:""}</small></div></div>`).join("")}</div><div class="spec-heading"><h3>\u5B57\u4F53\u4E0E\u5B57\u53F7</h3><span>Figma \u539F\u59CB\u6570\u503C</span></div><div class="spec-values"><b>\u6B63\u6587</b> PingFang SC<br><b>\u4E2D\u6587\u5B57\u53F7</b> ${Z.join(" / ")}<br><b>\u4EF7\u683C</b> Akrobat ExtraBold<br><b>\u4EF7\u683C\u5B57\u53F7</b> ${z.join(" / ")}<br><br>\u6B63\u6587\u7EDF\u4E00\u5B57\u91CD\u3001\u884C\u9AD8\u3001\u5B57\u8DDD\u548C\u6BB5\u843D\u95F4\u8DDD\u5C1A\u672A\u5B9A\u4E49\u3002\u63D2\u4EF6\u4E0D\u63A8\u65AD\u6807\u9898\u4E0E\u6B63\u6587\u5C42\u7EA7\u3002</div><div class="spec-heading"><h3>\u5706\u89D2</h3><span>7 \u4E2A\u53D8\u91CF</span></div><div>${Y.map((e,t)=>`<span class="spec-pill">${G[t]} \xB7 ${e}</span>`).join("")}</div><div class="note">\u89C4\u8303\u672A\u786E\u8BA4\u8BBE\u8BA1\u7A3F\u91C7\u7528 1\xD7 \u8FD8\u662F 2\xD7\u3002\u9ED8\u8BA4\u6309\u539F\u59CB\u6570\u503C\u68C0\u67E5\uFF0C\u9700\u6362\u7B97\u65F6\u8BF7\u5728\u8BBE\u7F6E\u4E2D\u9009\u62E9 \xD7 0.5\u3002\u7EC4\u4EF6\u7528\u9014\u3001\u95F4\u8DDD\u3001\u63CF\u8FB9\u5BBD\u5EA6\u3001\u72B6\u6001\u3001\u6697\u8272\u6A21\u5F0F\u4E0E\u56FE\u6807\u89C4\u5219\u5747\u672A\u5728\u5FEB\u7167\u4E2D\u5B9A\u4E49\u3002</div><a class="spec-source" href="${T}" target="_blank" rel="noopener noreferrer">\u6253\u5F00\u5185\u90E8\u8BBE\u8BA1\u89C4\u8303 \u2197</a>`,n("spec-link").href=T}function v(){if(!r)return;n("welcome").hidden=!0,n("results").hidden=!1;let e=r.issues.filter(c=>c.severity==="error").length,t=r.issues.length-e,s=r.settings.text&&r.settings.fill&&r.settings.stroke&&r.settings.radius&&r.settings.checkSpec,i=!e&&!t&&r.complete&&s;n("summary").className="summary"+(i?" good":e?"":" neutral"),n("summary").innerHTML=`<strong>${r.complete?e?`${e} \u9879\u5F85\u4FEE\u590D\uFF0C\u4EA4\u4ED8\u524D\u8BF7\u5904\u7406`:t?`${t} \u9879\u5F85\u6838\u5BF9\uFF0C\u8BF7\u786E\u8BA4\u7528\u9014`:s?"\u5F53\u524D\u68C0\u67E5\u8303\u56F4\u672A\u53D1\u73B0\u95EE\u9898":"\u5DF2\u542F\u7528\u89C4\u5219\u672A\u53D1\u73B0\u95EE\u9898":"\u68C0\u67E5\u672A\u5B8C\u6574\u5B8C\u6210"}</strong><p>${e||t?`\u5F85\u4FEE\u590D ${e} \xB7 \u5F85\u6838\u5BF9 ${t} \xB7 \u5DF2\u5FFD\u7565 ${r.ignored.length}`:r.ignored.length?`\u5B58\u5728 ${r.ignored.length} \u9879\u5DF2\u5FFD\u7565\u95EE\u9898\uFF0C\u8BF7\u5728\u4EA4\u4ED8\u65F6\u8BF4\u660E\u539F\u56E0`:"\u8BF7\u7ED3\u5408\u68C0\u67E5\u8986\u76D6\u8303\u56F4\u4E0E\u4EBA\u5DE5\u9A8C\u6536\u5B8C\u6210\u4EA4\u4ED8"}</p>`;let a={all:r.issues.length,text:r.issues.filter(c=>c.category==="text").length,color:r.issues.filter(c=>c.category==="fill"||c.category==="stroke").length,radius:r.issues.filter(c=>c.category==="radius").length};for(let[c,A]of Object.entries(a))n("count-"+c).textContent=String(A);n("open-count").textContent=String(r.issues.length),n("ignored-count").textContent=String(r.ignored.length),n("show-open").classList.toggle("active",!E),n("show-ignored").classList.toggle("active",E),y=(E?r.ignored:r.issues).filter(c=>(B==="all"||c.category===B||B==="color"&&(c.category==="fill"||c.category==="stroke"))&&(j==="all"||c.severity===j)&&(!D||[c.nodeName,c.path,c.title,c.actual,c.expected].join(" ").toLowerCase().includes(D)));for(let c of m)r.issues.some(A=>A.id===c)||m.delete(c);n("issue-list").innerHTML=y.length?y.slice(0,200).map(ue).join(""):`<div class="empty-list">${E?"\u6CA1\u6709\u7B26\u5408\u7B5B\u9009\u7684\u5DF2\u5FFD\u7565\u95EE\u9898":r.issues.length?"\u6CA1\u6709\u7B26\u5408\u7B5B\u9009\u7684\u95EE\u9898":"\u2713 \u5F53\u524D\u89C4\u5219\u672A\u53D1\u73B0\u95EE\u9898"}<br>\u53EF\u8C03\u6574\u7B5B\u9009\u6761\u4EF6\u6216\u68C0\u67E5\u8BBE\u7F6E</div>`,y.length>200&&n("issue-list").insertAdjacentHTML("beforeend",'<div class="empty-list">\u5F53\u524D\u663E\u793A\u524D 200 \u9879\uFF0C\u8BF7\u641C\u7D22\u6216\u7B5B\u9009\u7F29\u5C0F\u8303\u56F4\u3002<br>\u5BFC\u51FA\u62A5\u544A\u5305\u542B\u5168\u90E8\u7ED3\u679C\u3002</div>'),n("scan-meta").textContent=`${r.scanned} \u4E2A\u56FE\u5C42 \xB7 ${(r.duration/1e3).toFixed(1)} \u79D2`;let f=[r.settings.text?"\u6587\u5B57\u6837\u5F0F":"",r.settings.fill?"\u586B\u5145":"",r.settings.stroke?"\u63CF\u8FB9":"",r.settings.radius&&r.settings.checkSpec?"\u5706\u89D2":""].filter(Boolean).join(" / ")||"\u65E0";n("coverage").textContent=`\u68C0\u67E5\u8303\u56F4\uFF1A${r.scope==="page"?"\u5F53\u524D\u9875\u9762":"\u9009\u4E2D\u56FE\u5C42"} \xB7 ${r.scopeNames.join("\u3001")}\u3002\u5DF2\u542F\u7528\uFF1A${f}\uFF1B${r.settings.checkSpec?"\u89C4\u8303\u6838\u5BF9\u5F00\u542F":"\u89C4\u8303\u6838\u5BF9\u5173\u95ED"}\uFF1B\u5B57\u53F7\u4E0E\u5706\u89D2 \xD7 ${r.settings.scale}\u3002${r.notices.join("\uFF1B")}\u3002\u672A\u8986\u76D6\u89C4\u8303\u5C1A\u672A\u5B9A\u4E49\u7684\u7EC4\u4EF6\u3001\u95F4\u8DDD\u3001\u884C\u9AD8\u7B49\u89C4\u5219\u3002`,n("footer-status").textContent=`${new Date(r.at).toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit"})} \u5DF2\u68C0\u67E5${r.settings.live?" \xB7 \u81EA\u52A8\u590D\u67E5\u5DF2\u5F00\u542F":""}`,X()}function ue(e){var s;let t=(s=r==null?void 0:r.ignored.find(i=>i.id===e.id))==null?void 0:s.ignore;return`<article class="issue-card" data-id="${l(e.id)}"><div class="issue-header">${t?"":`<input type="checkbox" data-repair-check="${l(e.id)}" aria-label="\u9009\u62E9\u4FEE\u590D ${l(e.nodeName)} ${l(e.title)}" ${m.has(e.id)?"checked":""}>`}<h3>${l(e.title)}</h3><span class="severity-tag ${e.severity}">${e.severity==="error"?"\u4FEE\u590D":"\u6838\u5BF9"}</span></div><button class="layer-button" data-action="locate" title="${l(e.path)}">${l(e.nodeName)} \u2197</button><div class="issue-value">${e.swatch?`<i class="swatch" style="background:${/^#[\da-f]{6}$/i.test(e.swatch)?e.swatch:"#fff"}"></i>`:""}${l(e.actual)}</div><div class="issue-actions">${t?"":'<button data-action="repair" class="repair-link">\u4FEE\u590D</button>'}<button data-action="${t?"restore":"ignore"}">${t?"\u6062\u590D":"\u5FFD\u7565"}</button><details><summary>\u8BE6\u60C5</summary><div class="issue-detail">${l(e.path)}${e.start!==void 0?`<br>\u6587\u5B57\u533A\u95F4\uFF1A\u7B2C ${e.start+1}\u2013${e.end} \u4F4D`:""}<br>\u5EFA\u8BAE\uFF1A${l(e.expected)}${e.suggestions.length?`<br>\u53EF\u53C2\u8003\uFF1A${l(e.suggestions.join("\uFF1B"))}`:""}${t?`<br>\u5FFD\u7565\u539F\u56E0\uFF1A${l(t.reason)}`:""}</div></details></div></article>`}document.addEventListener("click",e=>{let t=e.target.closest("[data-tab]");if(!t)return;let s=t.classList.contains("active")?"check":t.dataset.tab;document.querySelectorAll("[data-tab]").forEach(i=>i.classList.toggle("active",i.dataset.tab===s));for(let i of["check","spec","settings"])n(i+"-view").hidden=i!==s});document.querySelectorAll("[data-filter]").forEach(e=>e.onclick=()=>{B=e.dataset.filter,document.querySelectorAll("[data-filter]").forEach(t=>t.classList.toggle("active",t===e)),v()});n("scan").onclick=()=>{if(!Object.entries(I).some(([e,t])=>["text","fill","stroke"].includes(e)&&t)&&!(I.radius&&I.checkSpec)){b("\u8BF7\u5728\u68C0\u67E5\u8BBE\u7F6E\u4E2D\u81F3\u5C11\u542F\u7528\u4E00\u9879\u89C4\u5219");return}p({type:"scan",scope:n("scope").value})};n("cancel").onclick=()=>p({type:"cancel"});n("show-open").onclick=()=>{E=!1,v()};n("show-ignored").onclick=()=>{E=!0,v()};n("search").oninput=e=>{D=e.target.value.trim().toLowerCase(),v()};n("severity").onchange=e=>{j=e.target.value,v()};n("select-visible").onclick=()=>{y.length?p({type:"locate",nodeIds:y.map(e=>e.nodeId)}):b("\u5F53\u524D\u7B5B\u9009\u6CA1\u6709\u95EE\u9898\u56FE\u5C42")};n("issue-list").onclick=e=>{var a;let t=e.target.closest("button[data-action]"),s=(a=t==null?void 0:t.closest("[data-id]"))==null?void 0:a.dataset.id,i=y.find(o=>o.id===s);!t||!i||(t.dataset.action==="locate"?p({type:"locate",nodeIds:[i.nodeId]}):t.dataset.action==="repair"?ee([i.id]):t.dataset.action==="restore"?p({type:"restore",fingerprint:i.fingerprint}):t.dataset.action==="ignore"?(S=i,q="ignore",n("dialog-content").innerHTML=`<h3>\u5FFD\u7565\u6B64\u95EE\u9898</h3><p>${l(i.nodeName)} \xB7 ${l(i.title)}<br>\u586B\u5199\u539F\u56E0\uFF0C\u4FBF\u4E8E\u5728\u4EA4\u4ED8\u62A5\u544A\u4E2D\u8BF4\u660E\u3002</p><textarea id="ignore-reason" placeholder="\u4F8B\u5982\uFF1A\u6D3B\u52A8\u63D2\u753B\u4E13\u7528\u989C\u8272\uFF0C\u5DF2\u4E0E\u7814\u53D1\u786E\u8BA4" maxlength="240" required></textarea>`,n("dialog-submit").textContent="\u786E\u8BA4\u5FFD\u7565",n("dialog-submit").disabled=!1,N.showModal()):t.dataset.action==="match"&&(S=i,q="apply",n("dialog-content").innerHTML="<h3>\u5339\u914D\u53EF\u7528\u6837\u5F0F</h3><p>\u6B63\u5728\u5339\u914D\u672C\u6587\u4EF6\u6837\u5F0F\u3001\u53D8\u91CF\u4E0E\u5DF2\u542F\u7528\u7684 ZHUAN \u56E2\u961F\u989C\u8272\u5E93\u2026</p>",n("dialog-submit").disabled=!0,n("dialog-submit").textContent="\u5E94\u7528\u5173\u8054",N.showModal(),p({type:"candidates",issueId:i.id})))};n("dialog-close").onclick=()=>N.close();n("dialog-form").onsubmit=e=>{if(e.preventDefault(),!!S){if(q==="ignore"){let t=n("ignore-reason").value.trim();if(!t){b("\u8BF7\u586B\u5199\u5FFD\u7565\u539F\u56E0");return}p({type:"ignore",fingerprint:S.fingerprint,reason:t})}else{let t=document.querySelector('input[name="candidate"]:checked');if(!t)return;p({type:"apply",issueId:S.id,candidateId:t.value})}N.close()}};n("settings-form").onsubmit=e=>{e.preventDefault();let t=new FormData(e.target),s=$({},I);for(let i of Object.keys(s))i==="scale"?s.scale=t.get(i)==="0.5"?.5:1:s[i]=t.has(i);p({type:"settings",settings:s})};n("clear-ignored").onclick=()=>p({type:"clear-ignored"});function W(e,t,s){let i=new Blob([e],{type:t}),a=URL.createObjectURL(i),o=document.createElement("a");o.href=a,o.download=`\u8F6C\u8F6C\u8BBE\u8BA1\u68C0\u67E5-${new Date().toISOString().slice(0,10)}.${s}`,document.body.append(o),o.click(),o.remove(),setTimeout(()=>URL.revokeObjectURL(a),1e3)}n("export-json").onclick=()=>{r&&!x&&W(JSON.stringify(J(r),null,2),"application/json;charset=utf-8","json")};n("export-csv").onclick=()=>{r&&!x&&W(K(r),"text/csv;charset=utf-8","csv")};window.addEventListener("message",e=>{var s;if(e.source!==parent)return;let t=e.data.pluginMessage;if(t)if(t.type==="init")I=t.settings,U(),n("page-name").textContent=t.pageName,n("selection-hint").textContent=t.count?`\u5DF2\u9009\u4E2D ${t.count} \u4E2A\u56FE\u5C42 \xB7 \u4F1A\u68C0\u67E5\u5168\u90E8\u5B50\u56FE\u5C42`:"\u5728 Figma \u4E2D\u9009\u62E9\u8981\u4EA4\u4ED8\u7684\u8BBE\u8BA1\u7A3F";else if(t.type==="selection")n("selection-hint").textContent=t.count?`\u5F53\u524D\u9009\u4E2D ${t.count} \u4E2A\u56FE\u5C42 \xB7 \u70B9\u51FB\u5F00\u59CB\u68C0\u67E5\u53EF\u66F4\u65B0\u8303\u56F4`:"\u5728 Figma \u4E2D\u9009\u62E9\u8981\u4EA4\u4ED8\u7684\u8BBE\u8BA1\u7A3F";else if(t.type==="scanning")h(!0),n("progress-text").textContent=`\u6B63\u5728\u68C0\u67E5 \xB7 \u5DF2\u8BFB\u53D6 ${t.scanned} \u4E2A\u56FE\u5C42`,n("footer-status").textContent="\u68C0\u67E5\u4E2D\u2026";else if(t.type==="result")r=t.result,h(!1),v();else if(t.type==="repair-plan"&&t.requestId===H&&L.open)u=t.plan,ge();else if(t.type==="repairing")d=!0,h(!0),n("progress-text").textContent=`\u6B63\u5728\u4FEE\u590D ${t.done} / ${t.total} \u9879`,n("repair-apply").textContent=`\u6B63\u5728\u4FEE\u590D ${t.done} / ${t.total}`,n("repair-close").disabled=!0;else if(t.type==="planning")h(!0),n("cancel").hidden=!0,n("progress-text").textContent="\u6B63\u5728\u5339\u914D\u53EF\u76F4\u63A5\u4FEE\u590D\u7684\u9879\u76EE\u2026";else if(t.type==="auto-empty")h(!1),b(t.message);else if(t.type==="cleanup-plan")h(!1),k.open&&(g=t.plan,he());else if(t.type==="cleaning")d=!0,h(!0),n("progress-text").textContent=`\u6B63\u5728\u6E05\u7406 ${t.done} / ${t.total} \u4E2A\u56FE\u5C42`,n("cleanup-close").disabled=!0;else if(t.type==="cleanup-complete"){d=!1,n("cleanup-close").disabled=!1,k.close(),h(!1);let i=t.entries.filter(o=>o.status==="deleted"),a=t.entries.length-i.length;fe(`\u5DF2\u5220\u9664 ${i.length} \u4E2A\u56FE\u5C42${a?`\uFF0C${a} \u4E2A\u56E0\u53D8\u5316\u8DF3\u8FC7`:""}\u3002\u53EF\u4F7F\u7528 Figma \u64A4\u9500\u6062\u590D\u3002`)}else if(t.type==="repair-complete")d=!1,n("repair-close").disabled=!1,L.close(),me(t.log,t.automatic),m.clear();else if(t.type==="settings-saved")I=t.settings,U(),b("\u8BBE\u7F6E\u5DF2\u4FDD\u5B58");else if(t.type==="reset")g=void 0,k.close(),r=void 0,m.clear(),u=void 0,L.close(),n("repair-feedback").hidden=!0,h(!1),n("results").hidden=!0,n("welcome").hidden=!1,n("page-name").textContent=t.pageName,b("\u5DF2\u5207\u6362\u9875\u9762\uFF0C\u8BF7\u91CD\u65B0\u9009\u62E9\u68C0\u67E5\u8303\u56F4");else if(t.type==="cancelled")h(!1),r&&v(),b("\u5DF2\u53D6\u6D88\uFF0C\u672C\u6B21\u672A\u5B8C\u6210\u7684\u7ED3\u679C\u6CA1\u6709\u66FF\u6362\u4E0A\u4E00\u4EFD\u62A5\u544A");else if(t.type==="error")if(d=!1,n("cleanup-close").disabled=!1,n("repair-close").disabled=!1,C(),R(),h(!1),r&&v(),k.open||L.open){let i=n(k.open?"cleanup-items":"repair-items");(s=i.querySelector(".operation-error"))==null||s.remove(),i.insertAdjacentHTML("afterbegin",`<div class="note operation-error" role="alert">${l(t.message)}</div>`)}else b(t.message);else t.type==="candidates"&&(S==null?void 0:S.id)===t.issueId&&(w=t.candidates,n("dialog-content").innerHTML=`<h3>\u5339\u914D\u53EF\u7528\u6837\u5F0F</h3><p>\u672C\u6587\u4EF6\u5019\u9009\u6309\u5B9E\u9645\u503C\u5339\u914D\uFF1B\u56E2\u961F\u989C\u8272\u53D8\u91CF\u6309\u89C4\u8303\u5FEB\u7167\u5217\u51FA\uFF0C\u5E94\u7528\u524D\u518D\u6B21\u6838\u5BF9\u5F53\u524D\u6A21\u5F0F\u503C\u3002\u8BF7\u9009\u62E9\u7B26\u5408\u7528\u9014\u7684\u5019\u9009\uFF0C\u5E94\u7528\u540E\u53EF\u7528 Figma \u64A4\u9500\u6062\u590D\u3002</p>${w.length?w.map((i,a)=>`<label class="candidate-label"><input type="radio" name="candidate" value="${l(i.id)}" ${a===0?"checked":""}><span>${l(i.name)}<br><small>${i.remote?"\u5DF2\u542F\u7528\u56E2\u961F\u5E93 \xB7 \u5E94\u7528\u65F6\u5BFC\u5165":i.kind==="textStyle"?"\u6587\u5B57\u6837\u5F0F":i.kind==="paintStyle"?"\u989C\u8272\u6837\u5F0F":"\u989C\u8272\u53D8\u91CF"}</small></span></label>`).join(""):'<div class="note">\u6CA1\u6709\u627E\u5230\u540C\u503C\u5019\u9009\u3002\u8BF7\u786E\u8BA4\u5DF2\u542F\u7528 ZHUAN \u56E2\u961F\u5E93\uFF0C\u6216\u5728 Figma \u53F3\u4FA7\u9762\u677F\u9009\u62E9\u9002\u7528\u6837\u5F0F\u3002</div>'}`,n("dialog-submit").disabled=!w.length)});function X(){n("repair-count").textContent=String(m.size),n("repair-selected").hidden=!m.size,n("repair-selected").disabled=x||E||!m.size;let e=n("select-repairs");e.disabled=x||E||!y.length,e.checked=!!y.length&&y.every(t=>m.has(t.id)),e.indeterminate=!e.checked&&y.some(t=>m.has(t.id))}n("issue-list").addEventListener("change",e=>{let t=e.target,s=t.dataset.repairCheck;s&&(t.checked?m.add(s):m.delete(s),X())});n("select-repairs").onchange=e=>{let t=e.target.checked;y.forEach(s=>t?m.add(s.id):m.delete(s.id)),v()};n("repair-selected").onclick=()=>ee([...m]);function ee(e){if(!(x||d)){if(e.length>100){b("\u4E00\u6B21\u6700\u591A\u4FEE\u590D 100 \u9879\uFF0C\u8BF7\u5148\u7B5B\u9009\u6216\u51CF\u5C11\u52FE\u9009");return}u=void 0,H=String(++de),n("repair-items").innerHTML='<div class="note">\u6B63\u5728\u8BFB\u53D6\u56FE\u5C42\u5E76\u751F\u6210\u4FEE\u590D\u9009\u9879\u2026</div>',n("auto-repairs").checked=!1,n("repair-apply").disabled=!0,L.open||L.showModal(),p({type:"repair-preview",issueIds:e,requestId:H})}}function ge(){u&&(n("repair-items").innerHTML=u.items.map((e,t)=>`<article class="repair-item" data-repair-id="${l(e.issue.id)}"><label class="repair-item-title"><input class="repair-enabled" type="checkbox" ${e.options.length?"":"disabled"}><strong>${l(e.issue.nodeName)}</strong></label><p class="repair-problem">${l(e.issue.title)}</p><div class="repair-before">\u5F53\u524D\uFF1A${l(e.issue.actual)}</div><details class="repair-options"><summary>\u9009\u62E9\u4FEE\u6539\u76EE\u6807</summary><div class="repair-option-list">${e.options.map(s=>`<label class="repair-radio"><input type="radio" class="repair-option" name="repair-${t}" value="${l(s.id)}"><span>${l(s.label)}${s.recommended?" \xB7 \u53C2\u8003\u503C":""}</span></label>`).join("")||"<span>\u6CA1\u6709\u53EF\u7528\u4FEE\u590D\u76EE\u6807</span>"}</div></details><div class="repair-detail"></div><div class="repair-note">${l(e.note)}</div></article>`).join("")||'<div class="note">\u6240\u9009\u95EE\u9898\u5DF2\u53D8\u5316\uFF0C\u8BF7\u91CD\u65B0\u68C0\u67E5\u3002</div>',C())}function te(){return Array.from(document.querySelectorAll("[data-repair-id]")).flatMap(e=>{var i;let t=e.querySelector(".repair-enabled").checked,s=(i=e.querySelector(".repair-option:checked"))==null?void 0:i.value;return t&&s?[{issueId:e.dataset.repairId,optionId:s}]:[]})}function C(){let e=te(),t=!1,s=new Set;for(let i of e){let a=u==null?void 0:u.items.find(o=>o.issue.id===i.issueId);a&&(s.has(a.target)&&(t=!0),s.add(a.target))}n("repair-apply").disabled=d||!e.length||t,n("repair-apply").textContent=t?"\u540C\u4E00\u5C5E\u6027\u8BF7\u53EA\u9009\u4E00\u4E2A\u76EE\u6807":`\u5E94\u7528 ${e.length} \u9879\u4FEE\u590D`}n("repair-items").addEventListener("change",e=>{var f;let t=e.target,s=t.closest("[data-repair-id]");if(!s)return;let i=u==null?void 0:u.items.find(c=>c.issue.id===s.dataset.repairId),a=s.querySelector(".repair-option:checked");t.classList.contains("repair-option")&&(s.querySelector(".repair-enabled").checked=!!a);let o=i==null?void 0:i.options.find(c=>c.id===(a==null?void 0:a.value));s.querySelector(".repair-detail").textContent=(f=o==null?void 0:o.detail)!=null?f:"",o&&(s.querySelector("summary").textContent="\u4FEE\u6539\u4E3A\uFF1A"+o.label,s.querySelector("details").open=!1),C()});n("auto-repairs").onchange=e=>{let t=e.target.checked,s=new Set;document.querySelectorAll("[data-repair-id]").forEach(i=>{let a=u==null?void 0:u.items.find(f=>f.issue.id===i.dataset.repairId),o=a==null?void 0:a.options.find(f=>f.automatic);!a||!o||s.has(a.target)||(s.add(a.target),i.querySelectorAll(".repair-option").forEach(f=>f.checked=t&&f.value===o.id),i.querySelector(".repair-enabled").checked=t,i.querySelector(".repair-detail").textContent=t?o.detail:"",i.querySelector("summary").textContent=t?"\u4FEE\u6539\u4E3A\uFF1A"+o.label:"\u9009\u62E9\u4FEE\u6539\u76EE\u6807")}),C()};n("repair-close").onclick=()=>{d||(H="",L.close())};L.addEventListener("cancel",e=>{d?e.preventDefault():H=""});n("repair-apply").onclick=()=>{if(!u||d)return;let e=te();e.length&&(d=!0,C(),n("repair-close").disabled=!0,p({type:"repair-apply",planId:u.id,choices:e}))};function me(e,t=!1){let s=e.entries.filter(a=>a.status==="applied").length,i=e.entries.filter(a=>a.status!=="applied");n("repair-feedback").hidden=!1,n("repair-feedback").innerHTML=`<strong>\u5DF2\u4FEE\u6539 ${s} \u9879${i.length?`\uFF0C${i.length} \u9879\u672A\u5B8C\u6210`:""}</strong><br>${t?"\u5176\u4F59\u95EE\u9898\u8BF7\u9010\u9879\u9009\u62E9\u4FEE\u590D\u76EE\u6807\u3002 ":""}\u5DF2\u81EA\u52A8\u590D\u67E5\uFF0C\u53EF\u5728 Figma \u64A4\u9500\u672C\u6279\u4FEE\u6539\u3002${i.length?`<details><summary>\u67E5\u770B\u672A\u5B8C\u6210\u539F\u56E0</summary>${i.map(a=>`<div>${l(a.nodeName)}\uFF1A${l(a.message)}</div>`).join("")}</details>`:""}`}function fe(e){n("repair-feedback").hidden=!1,n("repair-feedback").textContent=e}n("auto-repair").onclick=()=>{!x&&r&&(h(!0),n("cancel").hidden=!0,p({type:"auto-repair"}))};n("cleanup").onclick=()=>{x||(g=void 0,n("cleanup-items").innerHTML='<div class="note">\u6B63\u5728\u67E5\u627E\u53EF\u6E05\u7406\u56FE\u5C42\u2026</div>',n("cleanup-meta").textContent="",n("cleanup-apply").disabled=!0,n("cleanup-all").checked=!0,k.showModal(),h(!0),n("cancel").hidden=!0,n("progress-text").textContent="\u6B63\u5728\u67E5\u627E\u53EF\u6E05\u7406\u56FE\u5C42\u2026",p({type:"cleanup-preview",scope:n("scope").value}))};function he(){g&&(n("cleanup-meta").textContent=`\u627E\u5230 ${g.items.length} \u4E2A\u53EF\u6E05\u7406\u56FE\u5C42\uFF0C\u4FDD\u7559 ${g.protected} \u4E2A\u53D7\u4FDD\u62A4\u5019\u9009\u3002\u7EC4\u4EF6\u3001\u9501\u5B9A\u5185\u5BB9\u548C\u539F\u578B\u5F15\u7528\u5747\u4FDD\u7559\u3002`,n("cleanup-items").innerHTML=g.items.map(e=>`<label class="cleanup-item"><input type="checkbox" data-cleanup-id="${l(e.id)}" checked><span><strong>${l(e.name)}</strong><small>${l(e.reason)}${e.descendants?` \xB7 \u542B ${e.descendants} \u4E2A\u5B50\u56FE\u5C42`:""}</small><small class="cleanup-path" title="${l(e.path)}">${l(e.path)}</small></span><button type="button" data-cleanup-locate="${l(e.id)}">\u5B9A\u4F4D</button></label>`).join("")||'<div class="empty-list">\u6CA1\u6709\u53EF\u6E05\u7406\u7684\u56FE\u5C42</div>',R())}function ne(){return Array.from(document.querySelectorAll("[data-cleanup-id]:checked")).map(e=>e.dataset.cleanupId)}function R(){let e=ne().length;n("cleanup-apply").textContent=`\u5220\u9664 ${e} \u4E2A\u56FE\u5C42`,n("cleanup-apply").disabled=d||!e;let t=n("cleanup-all");t.disabled=!(g!=null&&g.items.length),t.checked=!!e&&e===(g==null?void 0:g.items.length),t.indeterminate=!!e&&!t.checked}n("cleanup-items").addEventListener("change",R);n("cleanup-items").onclick=e=>{let t=e.target.closest("[data-cleanup-locate]");t&&(e.preventDefault(),p({type:"locate",nodeIds:[t.dataset.cleanupLocate]}))};n("cleanup-all").onchange=e=>{let t=e.target.checked;document.querySelectorAll("[data-cleanup-id]").forEach(s=>s.checked=t),R()};n("cleanup-close").onclick=()=>{d||k.close()};k.addEventListener("cancel",e=>{d&&e.preventDefault()});n("cleanup-apply").onclick=()=>{if(!g||d)return;let e=ne();e.length&&(d=!0,R(),n("cleanup-close").disabled=!0,p({type:"cleanup-apply",planId:g.id,nodeIds:e}))};pe();U();p({type:"ready"});})();
+<dialog id="repair-dialog"><div class="repair-dialog-header"><h3>选择修复目标</h3><p id="repair-batch-hint">相同问题只需选择一次，修改后自动复查。</p><label hidden><input id="auto-repairs" type="checkbox"> 选中可直接修复的项目</label></div><div id="repair-items"></div><div class="dialog-actions"><button id="repair-close">取消</button><button id="repair-apply" class="primary" disabled>应用修复</button></div></dialog>
+<dialog id="cleanup-dialog"><div class="repair-dialog-header"><h3>清理图层</h3><p id="cleanup-range"></p><p>按类别选择，隐藏图层可单独取消。删除包含子图层，可在 Figma 撤销。</p><p id="cleanup-meta"></p><label><input id="cleanup-all" type="checkbox" checked> 全选候选</label></div><div id="cleanup-items"></div><div class="dialog-actions"><button id="cleanup-close">取消</button><button id="cleanup-apply" class="primary" disabled>删除所选</button></div></dialog>
+<script>"use strict";(()=>{var je=Object.defineProperty,Pe=Object.defineProperties;var De=Object.getOwnPropertyDescriptors;var Ee=Object.getOwnPropertySymbols;var Ue=Object.prototype.hasOwnProperty,Oe=Object.prototype.propertyIsEnumerable;var Ie=(t,e,s)=>e in t?je(t,e,{enumerable:!0,configurable:!0,writable:!0,value:s}):t[e]=s,H=(t,e)=>{for(var s in e||(e={}))Ue.call(e,s)&&Ie(t,s,e[s]);if(Ee)for(var s of Ee(e))Oe.call(e,s)&&Ie(t,s,e[s]);return t},j=(t,e)=>Pe(t,De(e));var xe=new Set(["VECTOR","BOOLEAN_OPERATION","STAR","POLYGON","ELLIPSE"]);function _e(t){return t.rule.includes("token-value-mismatch")||t.rule.includes("unresolved-")?{priority:0,reason:"\u5173\u8054\u53D8\u91CF\u5F02\u5E38\uFF0C\u5148\u6838\u5BF9\u56E2\u961F\u89C4\u8303"}:t.rule==="missing-text-style"?{priority:1,reason:"\u4EA4\u4ED8\u6587\u5B57\u9700\u8981\u5EFA\u7ACB\u6837\u5F0F\u5173\u8054"}:t.rule==="price-font-style"||t.rule==="font-family-outside-spec"||t.rule==="font-weight-outside-spec"?{priority:2,reason:"\u5B57\u4F53\u6216\u5B57\u91CD\u4E0E\u6587\u5B57\u89C4\u8303\u4E0D\u540C"}:t.rule==="missing-color-binding"&&t.suggestions.length&&!xe.has(t.nodeType)?{priority:3,reason:"\u89C4\u8303\u8272\u5DF2\u6709\u660E\u786E\u5019\u9009\uFF0C\u4F18\u5148\u5EFA\u7ACB\u5173\u8054"}:t.rule==="font-size-outside-spec"?{priority:5,reason:"\u9700\u7ED3\u5408\u6587\u5B57\u5C42\u7EA7\u4E0E\u8BBE\u8BA1\u6BD4\u4F8B\u786E\u8BA4"}:t.rule==="line-height-outside-spec"?{priority:5,reason:"\u6309\u6587\u5B57\u7528\u9014\u4E0E\u5B57\u53F7\u6838\u5BF9\u56FA\u5B9A\u884C\u9AD8"}:t.rule==="text-neutral-color-outside-spec"?{priority:5,reason:"\u6309\u4E3B\u8981\u3001\u6B21\u8981\u6216\u7981\u7528\u6587\u5B57\u7528\u9014\u6838\u5BF9\u5B57\u8272"}:t.category==="layout"?{priority:5,reason:"\u8F85\u52A9\u6838\u5BF9\u5E03\u5C40\u6362\u7B97\u3001\u7EC4\u4EF6\u7528\u9014\u4E0E\u5B9E\u9645\u64CD\u4F5C\u7A7A\u95F4"}:xe.has(t.nodeType)?{priority:7,reason:"\u56FE\u6807\u6216\u56FE\u5F62\u7EC6\u8282\uFF0C\u6309\u7528\u9014\u6838\u5BF9"}:t.rule==="missing-color-binding"||t.rule==="color-outside-spec"?{priority:6,reason:"\u53EF\u80FD\u662F\u56FE\u7247\u3001\u63D2\u753B\u6216\u4E1A\u52A1\u4E13\u7528\u989C\u8272"}:{priority:8,reason:"\u89C4\u8303\u672A\u660E\u786E\u7528\u9014\uFF0C\u4F5C\u4E3A\u6B21\u7EA7\u63D0\u9192"}}function P(t){let e=new Map;for(let s of t){let{priority:i,reason:a}=_e(s),r=JSON.stringify([s.category,s.rule,s.actual,s.expected,i<5?"focus":"review"]),l=e.get(r);l?l.members.push(s):e.set(r,{id:s.id,issue:s,members:[s],priority:i,reason:a})}return[...e.values()].sort((s,i)=>s.priority-i.priority||new Set(i.members.map(a=>a.nodeId)).size-new Set(s.members.map(a=>a.nodeId)).size||s.id.localeCompare(i.id))}function oe(t){let e=new Map;for(let s of t){let i=s.issue,a=JSON.stringify([i.rule,i.category,i.actual,i.expected,s.options.map(l=>[l.id,l.label,l.automatic])]),r=e.get(a);r?r.members.push(s):e.set(a,{id:i.id,item:s,members:[s]})}return[...e.values()]}function Se(t,e){if(t.item.target===e.item.target)return!0;let s=t.item.issue,i=e.item.issue;if(s.nodeId!==i.nodeId)return!1;let a=l=>l.action.kind==="candidate"&&l.action.candidate.kind==="paintStyle",r=l=>l.action.kind==="candidate"&&l.action.candidate.kind==="textStyle";return(a(t.option)||a(e.option))&&s.field===i.field&&s.start===i.start&&s.end===i.end?!0:(r(t.option)||r(e.option))&&s.category==="text"&&i.category==="text"&&s.start<i.end&&s.end>i.start}var Le={text:!0,fill:!0,stroke:!0,radius:!0,checkSpec:!0,semanticHints:!1,includeHidden:!1,includeLocked:!1,includeVectors:!0,live:!0,scale:1,layout:!1,dpScale:1,autoLayout:!1};var D="https://www.figma.com/design/5ruGCIJoN5kV6RPzpK8w0P/\u57FA\u7840\u89C4\u83032026\uFF08\u4FEE\u8BA2\u4E2D\uFF09?node-id=0-1",Y="\u57FA\u7840\u89C4\u83032026\uFF08\u4FEE\u8BA2\u4E2D\uFF09",Te="2.6.1",le="\u57FA\u7840\u89C4\u83032026 \xB7 \u6587\u5B57 V1.8\u3001\u5706\u89D2 V5",ze={text:"0-1",radius:"1-1132",grid:"1-14472",feedback:"1-14473"};function ke(t){return D.replace(/node-id=[^&]+/,`node-id=${ze[t]}`)}var ce={family:"PingFang SC",sizes:[{size:22,lineHeight:32},{size:26,lineHeight:36},{size:30,lineHeight:42},{size:40,lineHeight:56}],weights:["Regular","Medium"],price:{family:"Akrobat",style:"ExtraBold",sizes:[40,56]},textColors:[{label:"C1 \u4E3B\u8981\u6587\u5B57",hex:"#0F1115"},{label:"C2 \u6B21\u8981\u6587\u5B57",hex:"#65676B"},{label:"C3 \u7981\u7528\u6587\u5B57",hex:"#8B8E94"}]};var te=[["\u4FE1\u606F\u5206\u7EC4","\u6309\u5185\u5BB9\u4EB2\u758F\u7EC4\u7EC7\u5BB9\u5668\uFF0C\u68C0\u67E5\u7EC4\u5185\u4E0E\u7EC4\u95F4\u8DDD\u79BB\u7684\u6BD4\u4F8B\uFF0C\u7ED3\u5408\u4E0B\u5355\u9875\u3001\u552E\u540E\u7533\u8BF7\u7B49\u793A\u4F8B\u6838\u5BF9\u3002"],["\u5BB9\u5668\u95F4\u8DDD\u793A\u4F8B","\u6E90\u7A3F\u5BB9\u5668\u62C6\u5206\u793A\u4F8B\u6807\u6CE8 16\u300132 \u548C\u4E0A\u4E0B 24\uFF0C\u7ED3\u5408\u9875\u9762\u7ED3\u6784\u4F7F\u7528\u3002"]],ne=[["\u8F7B\u63D0\u793A Toast","\u77ED\u6682\u53CD\u9988\u64CD\u4F5C\u8FDB\u5EA6\u548C\u7ED3\u679C\u3002\u8FDE\u7EED\u72B6\u6001\u5728\u539F\u4F4D\u66F4\u65B0\uFF0C\u7ED3\u679C\u77ED\u6682\u5C55\u793A\u540E\u6D88\u5931\u3002\u6587\u6848\u4F18\u5148\u4E00\u884C\uFF0C\u5FC5\u8981\u65F6\u4E24\u884C\uFF0C\u6A2A\u6392\u6700\u5C0F\u5BBD\u5EA6 168px\u3002"],["\u516C\u544A\u680F NoticeBar","\u6309\u4FE1\u606F\u3001\u8B66\u793A\u3001\u98CE\u9669\u9009\u62E9\u7B49\u7EA7\u3002\u9ED8\u8BA4\u6700\u591A\u4E24\u884C\uFF0C\u5173\u952E\u4FE1\u606F\u5B8C\u6574\u53EF\u8BFB\u3002\u5B9E\u9645\u6EA2\u51FA\u65F6\u53EF\u5C55\u5F00\uFF0C\u6709\u72EC\u7ACB\u9875\u9762\u65F6\u53EF\u67E5\u770B\u8BE6\u60C5\u3002"],["\u6C14\u6CE1 Popover","\u7528\u4E8E\u8BF4\u660E\u6216\u5F15\u5BFC\u3002\u5C16\u89D2\u6307\u5411\u5BF9\u5E94\u5143\u7D20\uFF0C\u6B63\u6587\u8BF4\u660E\u6240\u6307\u529F\u80FD\u3001\u72B6\u6001\u6216\u64CD\u4F5C\u3002"],["\u7AD9\u5185\u6D6E\u52A8\u901A\u77E5 In-App Banner","\u4F4D\u4E8E\u9875\u9762\u9876\u90E8\u6216\u5E95\u90E8\u3002\u6D88\u606F\u901A\u77E5\u4FDD\u7559\u53EF\u56DE\u770B\u7684\u5165\u53E3\uFF0C\u4E1A\u52A1\u5F15\u5BFC\u63D0\u4F9B\u4E00\u4E2A\u660E\u786E\u7684\u4E3B\u64CD\u4F5C\u3002"]],W=["\u6587\u5B57\u89D2\u8272\u3001\u4EF7\u683C\u5C0F\u6570\u4E0E\u5355\u4F4D\u3001C3 \u7981\u7528\u8BED\u4E49\u53CA\u54C1\u724C\uFF0F\u72B6\u6001\uFF0F\u53CD\u767D\u6587\u5B57","\u6807\u51C6\u7EC4\u4EF6\u5706\u89D2\u4F18\u5148\uFF0C\u540C\u7EA7\u4E00\u81F4\uFF0C\u6838\u5BF9\u5D4C\u5957\u3001\u8D34\u8FB9\u3001\u62FC\u63A5\u4E0E\u88C1\u5207","\u6805\u683C\u7684\u4FE1\u606F\u5206\u7EC4\u3001\u5BF9\u9F50\u548C\u5BB9\u5668\u95F4\u8DDD\u6BD4\u4F8B","\u63D0\u793A\u9009\u578B\u3001\u7B49\u7EA7\u3001\u6587\u6848\u884C\u6570\u3001\u6307\u5411\u5173\u7CFB\u4E0E\u53CD\u9988\u65F6\u673A"],w={image:{thresholds:[160,400],values:[8,12,16]},module:{thresholds:[160,320],values:[8,12,16]},tag:{thresholds:[40,80],values:[4,8,12]},dialog:24,toast:24,sheetTop:32,listCard:16},Ge=[["\u54C1\u724C/\u7EA2","#FF0F27"],["\u80CC\u666F\u6D45\u7EA2","#FFF2F2"],["\u4E2D\u6027\u8272/\u5F3A","#111111"],["\u4E2D\u6027\u8272/\u6B21\u7EA7","#666666"],["\u4E2D\u6027\u8272/\u4E09\u7EA7","#999999"],["\u4E2D\u6027\u8272/\u5F31","#BBBBBB"],["\u4E2D\u6027\u8272/\u767D","#FFFFFF"],["\u4E2D\u6027\u8272/\u9875\u9762\u80CC\u666F","#F8F8F8"],["\u4E2D\u6027\u8272/\u5206\u5272\u7EBF","#F0F0F0"],["\u4E2D\u6027\u8272/\u63CF\u8FB9","#D8D8D8"],["\u4E2D\u6027\u8272/\u8499\u5C42-70","#111111",.7],["\u53CD\u9988/\u8B66\u793A","#FFA628"],["\u53CD\u9988/\u8B66\u793A\u80CC\u666F","#FFFAED"],["\u53CD\u9988/\u6210\u529F","#72D954"],["\u94FE\u63A5/\u9ED8\u8BA4","#42A0FF"],["\u94FE\u63A5/\u80CC\u666F","#ECF5FF"]].map(([t,e,s])=>({name:String(t),hex:String(e),alpha:Number(s!=null?s:1)})),st=[["\u54C1\u724C/\u4E3B\u8272","\u54C1\u724C/\u7EA2"],["\u54C1\u724C/\u80CC\u666F","\u80CC\u666F\u6D45\u7EA2"],["\u6587\u5B57/\u4E00\u7EA7","\u4E2D\u6027\u8272/\u5F3A"],["\u6587\u5B57/\u4E8C\u7EA7","\u4E2D\u6027\u8272/\u6B21\u7EA7"],["\u6587\u5B57/\u4E09\u7EA7","\u4E2D\u6027\u8272/\u4E09\u7EA7"],["\u6587\u5B57/\u5360\u4F4D","\u4E2D\u6027\u8272/\u5F31"],["\u6587\u5B57/\u7981\u7528","\u4E2D\u6027\u8272/\u5F31"],["\u6587\u5B57/\u767D\u8272","\u4E2D\u6027\u8272/\u767D"],["\u80CC\u666F/\u7070\u8272","\u4E2D\u6027\u8272/\u9875\u9762\u80CC\u666F"],["\u80CC\u666F/\u767D\u8272","\u4E2D\u6027\u8272/\u767D"],["\u8FB9\u6846/\u9ED8\u8BA4","\u4E2D\u6027\u8272/\u63CF\u8FB9"],["\u8FB9\u6846/\u5206\u5272\u7EBF","\u4E2D\u6027\u8272/\u5206\u5272\u7EBF"],["\u8FB9\u6846/\u5F31\u64CD\u4F5C","\u4E2D\u6027\u8272/\u5F31"],["\u8499\u5C42/\u906E\u7F69","\u4E2D\u6027\u8272/\u8499\u5C42-70"],["\u53CD\u9988/\u6210\u529F","\u53CD\u9988/\u6210\u529F"],["\u53CD\u9988/\u8B66\u793A","\u53CD\u9988/\u8B66\u793A"],["\u53CD\u9988/\u8B66\u793A\u80CC\u666F","\u53CD\u9988/\u8B66\u793A\u80CC\u666F"],["\u94FE\u63A5/\u9ED8\u8BA4","\u94FE\u63A5/\u9ED8\u8BA4"],["\u94FE\u63A5/\u80CC\u666F","\u94FE\u63A5/\u80CC\u666F"]].map(([t,e])=>j(H({},Ge.find(s=>s.name===e)),{name:t,primitive:e})),it=ce.sizes.map(({size:t})=>t);function ve(t){return j(H({plugin:"\u8F6C\u8F6C Design Lint",version:Te,spec:{url:D,title:Y,version:le,source:"Figma \u8BBE\u8BA1\u7A3F\u4E2D\u7684\u6587\u5B57\u89C4\u8303\u3001\u5706\u89D2\u89C4\u8303\u3001\u6805\u683C\u8349\u7A3F\u548C\u63D0\u793A\u7C7B\u89C4\u8303"}},t),{groups:P(t.issues),counts:{errors:t.issues.filter(e=>e.severity==="error").length,warnings:t.issues.filter(e=>e.severity==="warning").length,ignored:t.ignored.length},layoutGuidelines:te,feedbackGuidelines:ne,manualReview:W})}function Ve(t){let e=String(t!=null?t:"");return(/^[\s]*[=+\-@]/.test(e)||/^[\t\r\n]/.test(e))&&(e="'"+e),'"'+e.replace(/"/g,'""')+'"'}function Me(t){var s,i;let e=[["\u8BB0\u5F55\u7C7B\u578B","\u72B6\u6001","\u7EA7\u522B","\u56FE\u5C42","\u8DEF\u5F84","\u95EE\u9898","\u5B9E\u9645\u503C","\u5EFA\u8BAE","\u89C4\u5219","\u56FE\u5C42ID","\u6587\u5B57\u8D77\u70B9","\u6587\u5B57\u7EC8\u70B9","\u5FFD\u7565\u539F\u56E0"]];e.push(["\u68C0\u67E5\u5143\u6570\u636E",t.complete?"\u8BFB\u53D6\u5B8C\u6574":"\u8BFB\u53D6\u4E0D\u5B8C\u6574","",t.pageName,t.scopeNames.join(" / "),"\u68C0\u67E5\u65F6\u95F4",t.at,`\u89C4\u8303 ${le} | \u5B57\u53F7\u3001\u884C\u9AD8\u4E0E\u5706\u89D2\u6807\u5C3A \xD7 ${t.settings.scale} | 1dp = ${t.settings.dpScale} Figma \u5355\u4F4D`]),e.push(["\u89C4\u8303\u6765\u6E90","","","","",Y,D]),e.push(["\u8986\u76D6\u8303\u56F4","","","","","\u68C0\u67E5\u8BBE\u7F6E",JSON.stringify(t.settings),t.notices.join("\uFF1B")]);for(let a of W)e.push(["\u4EBA\u5DE5\u6838\u5BF9","","","","",a]);for(let a of[...t.issues,...t.ignored]){let r=t.ignored.find(l=>l.id===a.id);e.push(["\u95EE\u9898",r?"\u5DF2\u5FFD\u7565":"\u5F85\u5904\u7406",a.severity==="error"?"\u5F85\u4FEE\u590D":"\u5F85\u6838\u5BF9",a.nodeName,a.path,a.title,a.actual,a.expected,a.rule,a.nodeId,a.start!==void 0?a.start+1:"",a.end,r==null?void 0:r.ignore.reason])}for(let a of(s=t.repairHistory)!=null?s:[])for(let r of a.entries)e.push(["\u4FEE\u590D\u8BB0\u5F55",r.status==="applied"?"\u5DF2\u4FEE\u6539":r.status==="skipped"?"\u5DF2\u8DF3\u8FC7":"\u5931\u8D25","",r.nodeName,"",(i=r.message)!=null?i:"",r.before,r.after,r.issueId,r.nodeId,"","",a.at]);return"\uFEFF"+e.map(a=>a.map(Ve).join(",")).join(`\r
+`)}var n=t=>document.getElementById(t),h=t=>parent.postMessage({pluginMessage:t},"*"),d=t=>String(t!=null?t:"").replace(/[&<>"']/g,e=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[e]),M=H({},Le),o,N="all",Z="",S=!1,V=!0,U=[],C=[],A=[],T=8,v={count:0,names:[],changed:!1},F,ye=0,z=!1,O=!1,de=0,m=!1,_,ue=[],pe="ignore",He,se=[],x=new Set,b,Ye=0,K="",g=!1,I=!1,L,$,B=n("cleanup-dialog"),q=n("repair-dialog"),ae=n("issue-dialog");function R(t){n("toast").textContent=t,n("toast").hidden=!1,clearTimeout(He),He=setTimeout(()=>{n("toast").hidden=!0},5e3)}function y(t){m=t,n("scan-progress").hidden=!t,n("scan").disabled=t,n("cancel").hidden=!t||g||I,n("scope").disabled=t,document.querySelectorAll("#settings-form input,#settings-form select,#settings-form button").forEach(e=>e.disabled=t),document.querySelectorAll(".issue-card button").forEach(e=>e.disabled=t),n("cleanup").disabled=t,Re(),n("update-scope").disabled=t,n("retry-library").disabled=t||z,n("clear-mappings").disabled=t||!ye;for(let e of["sync-text-library","export-json","export-csv","repair-selected","select-visible"])n(e).disabled=t;document.querySelectorAll("#repair-items .repair-option").forEach(e=>e.disabled=g),document.querySelectorAll("#repair-items [data-repair-id]").forEach(e=>{let s=e.querySelector(".repair-enabled");s&&(s.disabled=g||!e.querySelector(".repair-option"))}),Ce()}function Ce(){document.querySelectorAll("[data-category],#show-open,#show-ignored,#load-more,.issue-card button").forEach(t=>t.disabled=m),n("search").disabled=m,n("focus-only").disabled=m||S,document.querySelectorAll("[data-repair-check]").forEach(t=>t.disabled=m||S),n("select-repairs").disabled=m||S||!A.length,n("issue-panel").setAttribute("aria-busy",String(m))}function X(){return o&&F&&(!F.resultAt||F.resultAt===o.at)?F:void 0}function Re(){let t=X(),e=n("auto-repair");e.disabled=m,e.textContent=m&&I?"\u4FEE\u590D\u4E2D\u2026":t!=null&&t.automatic?`\u4FEE\u590D ${t.automatic} \u9879`:t!=null&&t.manual?"\u9009\u62E9\u4FEE\u590D\u76EE\u6807":o&&t?"\u91CD\u65B0\u68C0\u67E5":"\u68C0\u67E5\u5E76\u4FEE\u590D",n("action-hint").textContent=o&&t?"\u4FEE\u590D\u540E\u81EA\u52A8\u590D\u67E5":"\u6838\u5BF9\u6587\u5B57\u3001\u5706\u89D2\u548C\u56E2\u961F\u6837\u5F0F\u3002"}function J(){let t=n("scope").value;n("selection-hint").textContent=o?`\u68C0\u67E5\uFF1A${o.scopeNames.join("\u3001")||o.pageName} \xB7 ${o.scanned} \u4E2A\u56FE\u5C42`:t==="page"?"\u68C0\u67E5\u5F53\u524D\u9875\u9762\u53CA\u5176\u5168\u90E8\u5B50\u56FE\u5C42":v.count?`\u5DF2\u9009\uFF1A${v.names.join("\u3001")||`${v.count} \u4E2A\u56FE\u5C42`} \xB7 \u5305\u542B\u5B50\u56FE\u5C42`:"\u5728 Figma \u4E2D\u9009\u62E9\u8981\u4EA4\u4ED8\u7684\u753B\u677F\u6216\u56FE\u5C42";let e=!!o&&(t!==o.scope||t==="selection"&&v.changed);n("update-scope").hidden=!e,n("scope-change-note").hidden=!e,n("scope-change-note").textContent=t!==(o==null?void 0:o.scope)?"\u8303\u56F4\u9009\u9879\u5DF2\u53D8\u5316\uFF1B\u66F4\u65B0\u540E\u91CD\u65B0\u68C0\u67E5\u3002":`\u5F53\u524D\u9009\u62E9\u5DF2\u53D8\u5316${v.names.length?"\uFF1A"+v.names.join("\u3001"):""}\u3002\u4FEE\u590D\u4ECD\u4F7F\u7528\u4E0A\u65B9\u5DF2\u68C0\u67E5\u8303\u56F4\u3002`}function Ae(){let t=X();n("repair-summary").hidden=!t||!o,t&&(n("repair-summary").innerHTML=`<span><b>${t.automatic}</b> \u9879\u53EF\u76F4\u63A5\u4FEE\u590D</span><span><b>${t.manual}</b> \u7EC4\u9700\u9009\u62E9</span><span><b>${t.review}</b> \u7EC4\u4EC5\u63D0\u9192</span>`),Re()}function be(){if(!m){if(!Object.entries(M).some(([t,e])=>["text","fill","stroke"].includes(t)&&e)&&!((M.radius||M.layout||M.autoLayout)&&M.checkSpec)){R("\u8BF7\u5728\u68C0\u67E5\u8BBE\u7F6E\u4E2D\u81F3\u5C11\u542F\u7528\u4E00\u9879\u89C4\u5219");return}L=void 0,F=void 0,T=8,n("repair-feedback").hidden=!0,n("repair-summary").hidden=!0,y(!0),h({type:"scan",scope:n("scope").value})}}function re(){F=void 0,n("repair-summary").hidden=!0,y(!0),n("progress-text").textContent="\u6B63\u5728\u66F4\u65B0\u4FEE\u590D\u6570\u91CF\u2026"}function me(){for(let[t,e]of Object.entries(M)){let s=document.querySelector(`[name="${t}"]`);s&&(s instanceof HTMLInputElement?s.checked=!!e:s.value=String(e))}}function ge(){let{family:t,sizes:e,weights:s,price:i,textColors:a}=ce,r=({thresholds:[u,f],values:[E,p,G]})=>`\u2264${u} \u7528 R${E}\uFF0C>${u} \u81F3 ${f} \u7528 R${p}\uFF0C>${f} \u7528 R${G}`,l=u=>u.map(([f,E])=>`<p><b>${d(f)}</b><br>${d(E)}</p>`).join(""),c=(u,f)=>`<div class="spec-heading"><h3>${f}</h3><a class="spec-section-link" href="${ke(u)}" target="_blank" rel="noopener noreferrer" aria-label="\u67E5\u770B Figma ${f}\u89C4\u8303">\u67E5\u770B\u6E90\u7A3F \u2197</a></div>`;n("spec-view").innerHTML=`
+    <div class="section-title"><h2>${Y}</h2><button data-tab="check">\u8FD4\u56DE\u68C0\u67E5</button></div>
+    <p class="hint">\u6587\u5B57\u548C\u5706\u89D2\u57FA\u4E8E 750px \u5BBD\u7684 2\xD7 \u8BBE\u8BA1\u7A3F\u3002\u5F53\u524D\u68C0\u67E5\u6807\u5C3A \xD7 ${M.scale}\u3002</p>
+    ${c("text","\u6587\u5B57 V1.8")}
+    <div class="spec-values">
+      <p><b>\u6B63\u6587 \xB7 ${t} ${s.join(" / ")}</b><br>\u5B57\u53F7 / \u884C\u9AD8\uFF08px\uFF09${e.map(({size:u,lineHeight:f})=>`${u} / ${f}`).join(" \xB7 ")}</p>
+      <p><b>\u4EF7\u683C\u6570\u5B57 \xB7 ${i.family} ${i.style}</b><br>\u5B57\u53F7 ${i.sizes.join(" / ")}px\uFF0C\u884C\u9AD8 100%\u3002</p>
+    </div>
+    <div class="token-grid spec-text-colors">${a.map(({label:u,hex:f})=>`<div class="token-item"><span class="token-swatch" style="background:${f}"></span><div><strong>${u}</strong><small>${f}</small></div></div>`).join("")}</div>
+    ${c("radius","\u5706\u89D2 V5")}
+    <div class="spec-values">
+      <p><b>\u56FE\u7247\u77ED\u8FB9</b><br>${r(w.image)}</p>
+      <p><b>\u6A21\u5757\u77ED\u8FB9</b><br>${r(w.module)}</p>
+      <p><b>\u6807\u7B7E / \u9009\u9879\u9AD8\u5EA6</b><br>${r(w.tag)}</p>
+      <p><b>\u56FA\u5B9A\u7EC4\u4EF6</b><br>\u6309\u94AE\u4E3A\u9AD8\u5EA6\u4E00\u534A\uFF0C\u4E2D\u5FC3\u5F39\u7A97 R${w.dialog}\uFF0CToast R${w.toast}\uFF0C\u534A\u5C42\u548C\u62BD\u5C49\u9876\u90E8 R${w.sheetTop}\u3001\u5E95\u90E8\u76F4\u89D2\uFF0C\u5217\u8868\u5361\u7247 R${w.listCard}\u3002</p>
+      <p>\u4F18\u5148\u590D\u7528\u6807\u51C6\u7EC4\u4EF6\uFF0C\u5D4C\u5957\u3001\u8D34\u8FB9\u548C\u88C1\u5207\u6309\u8BBE\u8BA1\u610F\u56FE\u6838\u5BF9\u3002</p>
+    </div>
+    ${c("grid","\u6805\u683C")}
+    <div class="spec-values">${l(te)}</div>
+    ${c("feedback","\u63D0\u793A")}
+    <div class="spec-values">${l(ne)}</div>
+    <div class="spec-heading"><h3>\u4EBA\u5DE5\u6838\u5BF9\u6E05\u5355</h3></div>
+    <ul class="spec-values">${W.map(u=>`<li>${d(u)}</li>`).join("")}</ul>
+    <a class="spec-source" href="${D}" target="_blank" rel="noopener noreferrer">\u5728 Figma \u4E2D\u6253\u5F00\u57FA\u7840\u89C4\u8303 \u2197</a>`,n("spec-link").href=D}function k(){if(!o)return;let t=document.querySelector("main").scrollTop;n("welcome").hidden=!0,n("results").hidden=!1,U=P(o.issues);let e=U.filter(c=>c.priority<5),s=U.filter(c=>c.priority>=5);n("summary").className="summary"+(o.complete?U.length?"":" good":" partial"),n("summary").innerHTML=`<strong>${o.complete?e.length?`\u5148\u5904\u7406 ${e.length} \u7EC4\u91CD\u70B9\u95EE\u9898`:s.length?"\u91CD\u70B9\u68C0\u67E5\u672A\u53D1\u73B0\u95EE\u9898":"\u5F53\u524D\u8303\u56F4\u672A\u53D1\u73B0\u95EE\u9898":"\u90E8\u5206\u56FE\u5C42\u8BFB\u53D6\u5931\u8D25\uFF0C\u8BF7\u91CD\u65B0\u68C0\u67E5"}</strong><p>\u91CD\u70B9 ${e.length} \u7EC4 \xB7 \u5F85\u6838\u5BF9 ${s.length} \u7EC4 \xB7 \u6D89\u53CA ${new Set(o.issues.map(c=>c.nodeId)).size} \u4E2A\u56FE\u5C42</p>`,n("focus-only").checked=V;let i=V?e:U;n("open-count").textContent=String(U.length),n("ignored-count").textContent=String(P(o.ignored).length),n("show-open").classList.toggle("active",!S),n("show-ignored").classList.toggle("active",S);let r=(S?P(o.ignored):i).map(c=>j(H({},c),{members:c.members.filter(u=>!Z||[u.nodeName,u.path,u.title,u.actual,u.expected].join(" ").toLowerCase().includes(Z))})).filter(c=>c.members.length).map(c=>j(H({},c),{issue:c.members[0]}));document.querySelectorAll("[data-category]").forEach(c=>{var E;let u=c.dataset.category,f=r.filter(p=>u==="all"||p.issue.category===u).length;c.querySelector("span").textContent=String(f),c.classList.toggle("active",u===N),c.setAttribute("aria-selected",String(u===N)),c.tabIndex=u===N?0:-1,c.setAttribute("aria-label",`${u==="fill"?"\u989C\u8272\u586B\u5145":(E=c.firstChild.textContent)==null?void 0:E.trim()}\uFF0C${f} \u7EC4\u95EE\u9898`)}),n("issue-panel").setAttribute("aria-labelledby","category-"+N),C=r.filter(c=>N==="all"||c.issue.category===N),n("category-count-hint").textContent=S?"\u5404\u7C7B\u578B\u663E\u793A\u5DF2\u5FFD\u7565\u7684\u7EC4\u6570":`${V?"\u5404\u7C7B\u578B\u4EC5\u7EDF\u8BA1\u91CD\u70B9\u95EE\u9898":"\u5404\u7C7B\u578B\u7EDF\u8BA1\u5168\u90E8\u95EE\u9898"}${Z?" \xB7 \u5DF2\u6309\u641C\u7D22\u7B5B\u9009":""}`,A=C.flatMap(c=>c.members);for(let c of x)o.issues.some(u=>u.id===c)||x.delete(c);n("issue-list").innerHTML=C.length?C.slice(0,T).map(We).join(""):`<div class="empty-list">${S?"\u6B64\u7C7B\u578B\u6CA1\u6709\u5DF2\u5FFD\u7565\u95EE\u9898":o.issues.length?V?"\u6B64\u7C7B\u578B\u672A\u53D1\u73B0\u91CD\u70B9\u95EE\u9898<br>\u5173\u95ED\u300C\u53EA\u770B\u91CD\u70B9\u300D\u53EF\u67E5\u770B\u5176\u4ED6\u63D0\u9192":"\u6B64\u7C7B\u578B\u6CA1\u6709\u7B26\u5408\u7B5B\u9009\u7684\u95EE\u9898":"\u2713 \u5F53\u524D\u8303\u56F4\u672A\u53D1\u73B0\u95EE\u9898"}</div>`,n("load-more").hidden=C.length<=T,n("load-more").textContent=`\u518D\u663E\u793A ${Math.min(8,Math.max(0,C.length-T))} \u7EC4 \xB7 \u5269\u4F59 ${Math.max(0,C.length-T)} \u7EC4`,n("scan-meta").textContent=`${o.scanned} \u4E2A\u56FE\u5C42 \xB7 ${(o.duration/1e3).toFixed(1)} \u79D2`;let l=[o.settings.text?"\u6587\u5B57\u6837\u5F0F":"",o.settings.fill?"\u586B\u5145":"",o.settings.stroke?"\u63CF\u8FB9":"",o.settings.radius&&o.settings.checkSpec?"\u5706\u89D2":"",o.settings.layout&&o.settings.checkSpec?"\u8F85\u52A9\u5E03\u5C40\u6838\u5BF9":"",o.settings.layout&&o.settings.autoLayout&&o.settings.checkSpec?"\u8F85\u52A9\u5361\u7247\u5E03\u5C40":""].filter(Boolean).join(" / ")||"\u65E0";n("coverage").textContent=`\u68C0\u67E5\u8303\u56F4\uFF1A${o.scope==="page"?"\u5F53\u524D\u9875\u9762":"\u9009\u4E2D\u56FE\u5C42"} \xB7 ${o.scopeNames.join("\u3001")}\u3002\u5DF2\u542F\u7528\uFF1A${l}\uFF1B${o.settings.checkSpec?"\u89C4\u8303\u6838\u5BF9\u5F00\u542F":"\u89C4\u8303\u6838\u5BF9\u5173\u95ED"}\uFF1B\u6587\u5B57\u4E0E\u5706\u89D2\u6807\u5C3A \xD7 ${o.settings.scale}\u3002${o.notices.length?o.notices.join("\uFF1B")+"\u3002":""}\u6805\u683C\u548C\u63D0\u793A\u6309 Figma \u6E90\u7A3F\u4EBA\u5DE5\u6838\u5BF9\u3002`,n("footer-status").textContent=`${new Date(o.at).toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit"})} \u5DF2\u68C0\u67E5${o.settings.live?" \xB7 \u81EA\u52A8\u590D\u67E5\u5DF2\u5F00\u542F":""}`,he(),Ce(),J(),Ae(),document.querySelector("main").scrollTop=t,L&&!I&&fe()}function We(t){var a;let e=t.issue,s=new Set(t.members.map(r=>r.nodeId)).size,i=(a=o==null?void 0:o.ignored.find(r=>r.id===e.id))==null?void 0:a.ignore;return`<article class="issue-card" data-id="${d(t.id)}"><div class="issue-header">${i?"":`<input type="checkbox" data-repair-check="${d(t.id)}" aria-label="\u9009\u62E9\u4FEE\u590D ${d(e.nodeName)} ${d(e.title)}" ${t.members.every(r=>x.has(r.id))?"checked":""}>`}<h3>${d(e.category==="radius"&&t.members.length>1?e.rule==="radius-outside-spec"?"\u5706\u89D2\u4E0D\u5728\u89C4\u8303\u4E2D":"\u5706\u89D2\u53D8\u91CF\u9700\u8981\u6838\u5BF9":e.title)}</h3><span class="severity-tag ${e.severity}">${e.severity==="error"?"\u4FEE\u590D":"\u6838\u5BF9"}</span></div><button class="layer-button" data-action="locate" title="${d(e.path)}">${d(e.nodeName)}${s>1?` \u7B49 ${s} \u4E2A\u56FE\u5C42`:""} \u2197</button><div class="group-reason">${d(t.reason)}${t.members.length>1?` \xB7 \u5DF2\u5408\u5E76 ${t.members.length} \u9879`:""}</div><div class="issue-value">${e.swatch?`<i class="swatch" style="background:${/^#[\da-f]{6}$/i.test(e.swatch)?e.swatch:"#fff"}"></i>`:""}${d(e.actual)}</div><div class="issue-actions">${i?"":'<button data-action="repair" class="repair-link">\u4FEE\u590D</button>'}<button data-action="${i?"restore":"ignore"}">${i?"\u6062\u590D":"\u5FFD\u7565"}</button><details><summary>\u8BE6\u60C5</summary><div class="issue-detail">${d(e.path)}${e.start!==void 0?`<br>\u6587\u5B57\u533A\u95F4\uFF1A\u7B2C ${e.start+1}\u2013${e.end} \u4F4D`:""}<br>\u5EFA\u8BAE\uFF1A${d(e.expected)}${e.suggestions.length?`<br>\u53EF\u53C2\u8003\uFF1A${d(e.suggestions.join("\uFF1B"))}`:""}${i?`<br>\u5FFD\u7565\u539F\u56E0\uFF1A${d(i.reason)}`:""}${t.members.length>1?`<div class="group-layers">${[...new Map(t.members.map(r=>[r.nodeId,r])).values()].slice(0,100).map(r=>`<button data-action="member-locate" data-node="${d(r.nodeId)}">${d(r.nodeName)} \u2197</button>`).join("")}</div>`:""}</div></details></div></article>`}document.addEventListener("click",t=>{let e=t.target.closest("[data-tab]");if(!e||e.classList.contains("active"))return;let s=e.dataset.tab;document.querySelectorAll(".header-tools [data-tab]").forEach(i=>{let a=i.dataset.tab===s;i.classList.toggle("active",a),a?i.setAttribute("aria-current","page"):i.removeAttribute("aria-current")});for(let i of["check","spec","settings"])n(i+"-view").hidden=i!==s;document.querySelector("main").scrollTop=0});function we(t,e=!1){m||(N=t,T=8,k(),e&&n("category-"+t).focus())}n("category-tabs").onclick=t=>{let e=t.target.closest("[data-category]");e&&we(e.dataset.category)};n("category-tabs").onkeydown=t=>{if(m)return;let e=Array.from(document.querySelectorAll("[data-category]")),s=e.findIndex(a=>a===t.target);if(s<0)return;let i=t.key==="ArrowRight"?(s+1)%e.length:t.key==="ArrowLeft"?(s-1+e.length)%e.length:t.key==="Home"?0:t.key==="End"?e.length-1:-1;i>=0&&(t.preventDefault(),we(e[i].dataset.category,!0))};n("focus-only").onchange=t=>{m||S||(V=t.target.checked,T=8,k())};n("scope").onchange=J;n("scan").onclick=be;n("update-scope").onclick=be;n("load-more").onclick=()=>{m||(T+=8,k())};n("cancel").onclick=()=>h({type:"cancel"});n("show-open").onclick=()=>{m||(S=!1,T=8,k())};n("show-ignored").onclick=()=>{m||(S=!0,T=8,k())};n("search").oninput=t=>{m||(Z=t.target.value.trim().toLowerCase(),T=8,k())};n("select-visible").onclick=()=>{A.length?h({type:"locate",nodeIds:A.map(t=>t.nodeId)}):R("\u5F53\u524D\u7B5B\u9009\u6CA1\u6709\u95EE\u9898\u56FE\u5C42")};n("issue-list").onclick=t=>{var r;let e=t.target.closest("button[data-action]"),s=(r=e==null?void 0:e.closest("[data-id]"))==null?void 0:r.dataset.id,i=C.find(l=>l.id===s),a=i==null?void 0:i.issue;!e||!a||m||(e.dataset.action==="member-locate"?h({type:"locate",nodeIds:[e.dataset.node]}):e.dataset.action==="locate"?h({type:"locate",nodeIds:i.members.map(l=>l.nodeId)}):e.dataset.action==="repair"?$e(i.members.map(l=>l.id)):e.dataset.action==="restore"?(re(),h({type:"restore-group",fingerprints:i.members.map(l=>l.fingerprint)})):e.dataset.action==="ignore"?(_=a,ue=i.members,pe="ignore",n("dialog-content").innerHTML=`<h3>\u5FFD\u7565\u8FD9\u7EC4 ${ue.length} \u9879\u95EE\u9898</h3><p>${d(a.nodeName)} \xB7 ${d(a.title)}<br>\u586B\u5199\u539F\u56E0\uFF0C\u4FBF\u4E8E\u5728\u4EA4\u4ED8\u62A5\u544A\u4E2D\u8BF4\u660E\u3002</p><textarea id="ignore-reason" placeholder="\u4F8B\u5982\uFF1A\u6D3B\u52A8\u63D2\u753B\u4E13\u7528\u989C\u8272\uFF0C\u5DF2\u4E0E\u7814\u53D1\u786E\u8BA4" maxlength="240" required></textarea>`,n("dialog-submit").textContent="\u786E\u8BA4\u5FFD\u7565",n("dialog-submit").disabled=!1,ae.showModal()):e.dataset.action==="match"&&(_=a,pe="apply",n("dialog-content").innerHTML="<h3>\u5339\u914D\u53EF\u7528\u6837\u5F0F</h3><p>\u6B63\u5728\u5339\u914D\u672C\u6587\u4EF6\u6837\u5F0F\u3001\u53D8\u91CF\u4E0E\u5DF2\u542F\u7528\u7684 ZHUAN \u56E2\u961F\u989C\u8272\u5E93\u2026</p>",n("dialog-submit").disabled=!0,n("dialog-submit").textContent="\u5E94\u7528\u5173\u8054",ae.showModal(),h({type:"candidates",issueId:a.id})))};n("dialog-close").onclick=()=>ae.close();n("dialog-form").onsubmit=t=>{if(t.preventDefault(),!!_){if(pe==="ignore"){let e=n("ignore-reason").value.trim();if(!e){R("\u8BF7\u586B\u5199\u5FFD\u7565\u539F\u56E0");return}re(),h({type:"ignore-group",fingerprints:ue.map(s=>s.fingerprint),reason:e})}else{let e=document.querySelector('input[name="candidate"]:checked');if(!e)return;h({type:"apply",issueId:_.id,candidateId:e.value})}ae.close()}};n("settings-form").onsubmit=t=>{if(t.preventDefault(),m)return;let e=new FormData(t.target),s=H({},M);for(let i of Object.keys(s))i==="scale"?s.scale=e.get(i)==="0.5"?.5:1:i==="dpScale"?s.dpScale=e.get(i)==="2"?2:1:s[i]=e.has(i);y(!0),h({type:"settings",settings:s})};n("clear-ignored").onclick=()=>{m||(o&&re(),h({type:"clear-ignored"}))};function Ne(t,e,s){let i=new Blob([t],{type:e}),a=URL.createObjectURL(i),r=document.createElement("a");r.href=a,r.download=`\u8F6C\u8F6C\u8BBE\u8BA1\u68C0\u67E5-${new Date().toISOString().slice(0,10)}.${s}`,document.body.append(r),r.click(),r.remove(),setTimeout(()=>URL.revokeObjectURL(a),1e3)}function Ze(t){var a,r,l;let e=t.color,s=t.text;O||(z=!1,n("retry-library").textContent="\u91CD\u8BD5"),n("retry-library").disabled=m||z,n("color-library-state").dataset.state=e.state,n("team-text-state").dataset.state=s.state,n("color-library-state").textContent=e.state==="connected"?`\u989C\u8272\u5DF2\u8FDE\u63A5 \xB7 ${e.count}`:e.state==="cached"?`\u989C\u8272\u5DF2\u8BB0\u4F4F \xB7 ${e.count}`:["error","unavailable"].includes(e.state)?"\u989C\u8272\u8BFB\u53D6\u5931\u8D25":"\u989C\u8272\u5E93\u672A\u8FDE\u63A5",n("team-text-state").textContent=["connected","ready"].includes(s.state)&&s.count?`\u6587\u5B57\u5DF2\u8FDE\u63A5 \xB7 ${s.count}`:s.state==="cached"&&s.count?`\u6587\u5B57\u5DF2\u8BB0\u4F4F \xB7 ${s.count}`:["error","unavailable"].includes(s.state)?"\u6587\u5B57\u8BFB\u53D6\u5931\u8D25":"\u6587\u5B57\u6837\u5F0F\u672A\u8BFB\u53D6",n("color-library-state").title=(a=e.message)!=null?a:"",n("team-text-state").title=(r=s.message)!=null?r:"";let i=[["missing","disabled"].includes(e.state)?"\u8BF7\u5148\u542F\u7528 zhuanzhuan Design \u989C\u8272\u5E93\u3002":["error","unavailable"].includes(e.state)?e.message||"\u989C\u8272\u5E93\u8BFB\u53D6\u5931\u8D25\uFF0C\u8BF7\u91CD\u8BD5\u3002":"",s.state==="empty"?"\u6587\u5B57\u5E93\u9996\u6B21\u4F7F\u7528\uFF1A\u5728\u672C\u9875\u5E94\u7528\u4E00\u6B21\u56E2\u961F\u6587\u5B57\u6837\u5F0F\uFF0C\u6216\u5728\u6E90\u5E93\u6587\u4EF6\u540C\u6B65\u3002":["error","unavailable"].includes(s.state)?s.message||"\u6587\u5B57\u6837\u5F0F\u8BFB\u53D6\u5931\u8D25\uFF0C\u8BF7\u91CD\u8BD5\u3002":""].filter(Boolean).join(" ");n("library-help").hidden=!i,n("library-help").textContent=i,n("text-library-status").textContent=`${n("team-text-state").textContent}${(l=s.sources)!=null&&l.length?" \xB7 "+s.sources.join("\u3001"):""}${s.message?"\u3002"+s.message:""}`}n("export-json").onclick=()=>{o&&!m&&Ne(JSON.stringify(ve(o),null,2),"application/json;charset=utf-8","json")};n("export-csv").onclick=()=>{o&&!m&&Ne(Me(o),"text/csv;charset=utf-8","csv")};window.addEventListener("message",t=>{var s,i,a,r,l,c,u,f,E;let e=(s=t.data)==null?void 0:s.pluginMessage;if(!(!e||typeof e!="object"||typeof e.type!="string"))if(e.type==="init")M=e.settings,me(),ge(),n("page-name").textContent=e.pageName,v={count:e.count,names:(i=e.names)!=null?i:[],changed:!1},J();else if(e.type==="selection")v={count:e.count,names:(a=e.names)!=null?a:[],changed:!!e.changed},J();else if(e.type==="library-status")Ze(e);else if(e.type==="repair-summary")F=e,X()&&y(I||g||O),Ae();else if(e.type==="mapping-status")ye=e.count,n("mapping-status").textContent=e.count?`\u5DF2\u8BB0\u4F4F ${e.count} \u7EC4\u4FEE\u590D\u9009\u62E9`:"\u5C1A\u672A\u8BB0\u4F4F\u624B\u52A8\u9009\u62E9",n("clear-mappings").disabled=m||!e.count;else if(e.type==="scanning")y(!0),n("progress-text").textContent=`\u6B63\u5728\u68C0\u67E5 \xB7 \u5DF2\u8BFB\u53D6 ${e.scanned} \u4E2A\u56FE\u5C42`,n("footer-status").textContent="\u68C0\u67E5\u4E2D\u2026";else if(e.type==="result")o=e.result,y(I||g||O||!X()),n("progress-text").textContent="\u6B63\u5728\u5339\u914D\u53EF\u4FEE\u590D\u9879\u76EE\u2026",k(),L&&!I&&fe();else if(e.type==="auto-start")I=!0,L=void 0,ie("\u6B63\u5728\u68C0\u67E5\u5E76\u4FEE\u590D\uFF0C\u8BF7\u7A0D\u5019\u2026"),y(!0);else if(e.type==="repair-plan")y(I||g),e.requestId===K&&q.open&&(b=e.plan,Je());else if(e.type==="repairing")g=!0,y(!0),n("progress-text").textContent=`\u6B63\u5728\u4FEE\u590D ${e.done} / ${e.total} \u9879`,n("repair-apply").textContent=`\u6B63\u5728\u4FEE\u590D ${e.done} / ${e.total}`,n("repair-close").disabled=!0;else if(e.type==="planning")y(!0),n("cancel").hidden=!0,n("progress-text").textContent=(c=e.label)!=null?c:`\u6B63\u5728\u5339\u914D ${(r=e.done)!=null?r:0} / ${(l=e.total)!=null?l:0} \u9879\u2026`;else if(e.type==="auto-empty")I=!1,y(!1),ie(e.message);else if(e.type==="text-library-status"||e.type==="text-library-synced")n("text-library-status").textContent=e.count?`\u5DF2\u8BB0\u4F4F ${e.count} \u4E2A\u771F\u5B9E\u56E2\u961F\u6587\u5B57\u6837\u5F0F${(u=e.sources)!=null&&u.length?" \xB7 "+e.sources.join("\u3001"):""}`:"\u5C1A\u672A\u8BFB\u53D6\u5230\u5DF2\u53D1\u5E03\u7684\u56E2\u961F\u6587\u5B57\u6837\u5F0F",e.type==="text-library-synced"&&R(e.added?`\u5DF2\u540C\u6B65 ${e.added} \u4E2A\u56E2\u961F\u6587\u5B57\u6837\u5F0F`:"\u6CA1\u6709\u627E\u5230\u5DF2\u53D1\u5E03\u7684\u6587\u5B57\u6837\u5F0F\u3002\u8BF7\u5728\u56E2\u961F\u5E93\u6E90\u6587\u4EF6\u4E2D\u540C\u6B65\uFF0C\u6216\u5728\u672C\u9875\u5148\u5E94\u7528\u56E2\u961F\u6837\u5F0F\u3002");else if(e.type==="library-retry-complete")O=!1,z=!1,n("retry-library").textContent="\u91CD\u8BD5",y(I||g);else if(e.type==="cleanup-plan")y(!1),B.open&&($=e.plan,Ke());else if(e.type==="cleaning")g=!0,y(!0),n("progress-text").textContent=`\u6B63\u5728\u6E05\u7406 ${e.done} / ${e.total} \u4E2A\u56FE\u5C42`,n("cleanup-close").disabled=!0;else if(e.type==="cleanup-complete"){g=!1,L=void 0,n("cleanup-close").disabled=!1,B.close(),y(!1);let p=e.entries.filter(qe=>qe.status==="deleted"),G=e.entries.length-p.length;ie(`\u2713 \u6E05\u7406\u5B8C\u6210 \xB7 \u5DF2\u5220\u9664 ${p.length} \u4E2A\u56FE\u5C42${G?`\uFF0C${G} \u4E2A\u56E0\u53D8\u5316\u8DF3\u8FC7`:""}\u3002\u53EF\u4F7F\u7528 Figma \u64A4\u9500\u6062\u590D\u3002`)}else if(e.type==="repair-complete")I=!1,g=!1,n("repair-close").disabled=!1,q.close(),y(!1),L={log:e.log,automatic:!!e.automatic,blockers:(f=e.blockers)!=null?f:[],verified:e.verified===!0,verificationMessage:e.verificationMessage,undoBatches:e.undoBatches},fe(),x.clear(),he(),n("check-view").scrollIntoView({block:"start"});else if(e.type==="settings-saved")M=e.settings,me(),ge(),y(!1),R("\u8BBE\u7F6E\u5DF2\u4FDD\u5B58");else if(e.type==="reset")L=void 0,F=void 0,v.changed=!1,T=8,$=void 0,B.close(),o=void 0,x.clear(),b=void 0,q.close(),n("repair-feedback").hidden=!0,n("repair-summary").hidden=!0,y(I),n("results").hidden=!0,n("welcome").hidden=!1,n("page-name").textContent=e.pageName,J(),R("\u5DF2\u5207\u6362\u9875\u9762\uFF0C\u8BF7\u91CD\u65B0\u9009\u62E9\u68C0\u67E5\u8303\u56F4");else if(e.type==="cancelled")I=!1,y(!1),o&&k(),R("\u5DF2\u53D6\u6D88\uFF0C\u672C\u6B21\u672A\u5B8C\u6210\u7684\u7ED3\u679C\u6CA1\u6709\u66FF\u6362\u4E0A\u4E00\u4EFD\u62A5\u544A");else if(e.type==="error")if(I=!1,g=!1,z=!1,O=!1,n("retry-library").textContent="\u91CD\u8BD5",n("cleanup-close").disabled=!1,n("repair-close").disabled=!1,Q(),ee(),y(!1),o&&k(),ie("\u64CD\u4F5C\u672A\u5B8C\u6210\uFF1A"+e.message),B.open||q.open){let p=n(B.open?"cleanup-items":"repair-items");(E=p.querySelector(".operation-error"))==null||E.remove(),p.insertAdjacentHTML("afterbegin",`<div class="note operation-error" role="alert">${d(e.message)}</div>`)}else R(e.message);else e.type==="candidates"&&(_==null?void 0:_.id)===e.issueId&&(se=e.candidates,n("dialog-content").innerHTML=`<h3>\u5339\u914D\u53EF\u7528\u6837\u5F0F</h3><p>\u672C\u6587\u4EF6\u5019\u9009\u6309\u5B9E\u9645\u503C\u5339\u914D\uFF1B\u56E2\u961F\u989C\u8272\u53D8\u91CF\u6309\u89C4\u8303\u5FEB\u7167\u5217\u51FA\uFF0C\u5E94\u7528\u524D\u518D\u6B21\u6838\u5BF9\u5F53\u524D\u6A21\u5F0F\u503C\u3002\u8BF7\u9009\u62E9\u7B26\u5408\u7528\u9014\u7684\u5019\u9009\uFF0C\u5E94\u7528\u540E\u53EF\u7528 Figma \u64A4\u9500\u6062\u590D\u3002</p>${se.length?se.map((p,G)=>`<label class="candidate-label"><input type="radio" name="candidate" value="${d(p.id)}" ${G===0?"checked":""}><span>${d(p.name)}<br><small>${p.remote?"\u5DF2\u542F\u7528\u56E2\u961F\u5E93 \xB7 \u5E94\u7528\u65F6\u5BFC\u5165":p.kind==="textStyle"?"\u6587\u5B57\u6837\u5F0F":p.kind==="paintStyle"?"\u989C\u8272\u6837\u5F0F":"\u989C\u8272\u53D8\u91CF"}</small></span></label>`).join(""):'<div class="note">\u6CA1\u6709\u627E\u5230\u540C\u503C\u5019\u9009\u3002\u8BF7\u786E\u8BA4\u5DF2\u542F\u7528 ZHUAN \u56E2\u961F\u5E93\uFF0C\u6216\u5728 Figma \u53F3\u4FA7\u9762\u677F\u9009\u62E9\u9002\u7528\u6837\u5F0F\u3002</div>'}`,n("dialog-submit").disabled=!se.length)});function he(){n("repair-count").textContent=String(x.size),n("repair-selected").hidden=!x.size,n("repair-selected").disabled=m||S||!x.size;let t=n("select-repairs");t.disabled=m||S||!A.length,t.checked=!!A.length&&A.every(e=>x.has(e.id)),t.indeterminate=!t.checked&&A.some(e=>x.has(e.id))}n("issue-list").addEventListener("change",t=>{var a,r;let e=t.target,s=e.dataset.repairCheck;if(!s)return;((r=(a=C.find(l=>l.id===s))==null?void 0:a.members)!=null?r:[]).forEach(l=>e.checked?x.add(l.id):x.delete(l.id)),he()});n("select-repairs").onchange=t=>{let e=t.target.checked;A.forEach(s=>e?x.add(s.id):x.delete(s.id)),k()};n("repair-selected").onclick=()=>$e([...x]);function $e(t){m||g||(de=t.length,t.length>100&&(R("\u672C\u6279\u5148\u9884\u89C8\u524D 100 \u9879\uFF0C\u5B8C\u6210\u540E\u53EF\u7EE7\u7EED\u4FEE\u590D"),t=t.slice(0,100)),b=void 0,K=String(++Ye),n("repair-items").innerHTML='<div class="note">\u6B63\u5728\u8BFB\u53D6\u56FE\u5C42\u5E76\u751F\u6210\u4FEE\u590D\u9009\u9879\u2026</div>',n("auto-repairs").checked=!1,n("repair-apply").disabled=!0,q.open||q.showModal(),h({type:"repair-preview",issueIds:t,requestId:K}))}function Je(){b&&(n("repair-batch-hint").textContent=de>100?`\u672C\u6279 ${b.items.length} / \u5171 ${de} \u9879\uFF1B\u5B8C\u6210\u540E\u7EE7\u7EED\u5904\u7406\u5269\u4F59\u3002\u76F8\u540C\u95EE\u9898\u53EA\u9700\u9009\u62E9\u4E00\u6B21\u3002`:"\u76F8\u540C\u95EE\u9898\u53EA\u9700\u9009\u62E9\u4E00\u6B21\uFF0C\u4FEE\u6539\u540E\u81EA\u52A8\u590D\u67E5\u3002",n("repair-items").innerHTML=oe(b.items).map(({item:t,members:e},s)=>{var a;let i=t.options.find(r=>r.automatic);return`<article class="repair-item" data-repair-id="${d(t.issue.id)}"><label class="repair-item-title"><input class="repair-enabled" type="checkbox" ${i?"checked":""} ${t.options.length?"":"disabled"}><strong>${d(t.issue.nodeName)}${e.length>1?` \u7B49 ${e.length} \u9879`:""}</strong></label><div class="repair-before">${d(t.issue.actual)}</div><details class="repair-options" ${i?"":"open"}><summary>${i?"\u5173\u8054\uFF1A"+d(i.label):"\u9009\u62E9\u8FD9\u7EC4\u95EE\u9898\u7684\u76EE\u6807"}</summary><div class="repair-option-list">${t.options.map(r=>`<label class="repair-radio"><input type="radio" class="repair-option" name="repair-${s}" value="${d(r.id)}" ${(i==null?void 0:i.id)===r.id?"checked":""}><span>${d(r.label)}${r.recommended?" \xB7 \u53C2\u8003\u503C":""}</span></label>`).join("")||(t.issue.category==="layout"||t.issue.rule==="line-height-outside-spec"?"<span>\u9700\u5728 Figma \u9762\u677F\u4EBA\u5DE5\u8C03\u6574</span>":"<span>\u6CA1\u6709\u53EF\u7528\u4FEE\u590D\u76EE\u6807</span>")}</div></details><div class="repair-detail">${d((a=i==null?void 0:i.detail)!=null?a:"")}</div><div class="repair-note">${d(t.note)}</div></article>`}).join("")||'<div class="note">\u6240\u9009\u95EE\u9898\u5DF2\u53D8\u5316\uFF0C\u8BF7\u91CD\u65B0\u68C0\u67E5\u3002</div>',Q())}function Be(){var i;let t=oe((i=b==null?void 0:b.items)!=null?i:[]),e=Array.from(document.querySelectorAll("[data-repair-id]")).flatMap(a=>{var c,u,f;let r=a.querySelector(".repair-enabled").checked,l=(c=a.querySelector(".repair-option:checked"))==null?void 0:c.value;return r&&l?((f=(u=t.find(E=>E.id===a.dataset.repairId))==null?void 0:u.members)!=null?f:[]).map(E=>({issueId:E.issue.id,optionId:l})):[]}),s=[];return e.filter(a=>{let r=b==null?void 0:b.items.find(c=>c.issue.id===a.issueId),l=r==null?void 0:r.options.find(c=>c.id===a.optionId);return!r||!l||s.some(c=>Se(c,{item:r,option:l}))?!1:(s.push({item:r,option:l}),!0)})}function Q(){let t=Be(),e=!1,s=new Set;for(let i of t){let a=b==null?void 0:b.items.find(r=>r.issue.id===i.issueId);a&&(s.has(a.target)&&(e=!0),s.add(a.target))}n("repair-apply").disabled=g||!t.length||e,n("repair-apply").textContent=e?"\u540C\u4E00\u5C5E\u6027\u8BF7\u53EA\u9009\u4E00\u4E2A\u76EE\u6807":`\u5E94\u7528 ${t.length} \u9879\u4FEE\u590D`}n("repair-items").addEventListener("change",t=>{var l;let e=t.target,s=e.closest("[data-repair-id]");if(!s)return;let i=b==null?void 0:b.items.find(c=>c.issue.id===s.dataset.repairId),a=s.querySelector(".repair-option:checked");e.classList.contains("repair-option")&&(s.querySelector(".repair-enabled").checked=!!a);let r=i==null?void 0:i.options.find(c=>c.id===(a==null?void 0:a.value));s.querySelector(".repair-detail").textContent=(l=r==null?void 0:r.detail)!=null?l:"",r&&(s.querySelector("summary").textContent="\u4FEE\u6539\u4E3A\uFF1A"+r.label,s.querySelector("details").open=!1),Q()});n("auto-repairs").onchange=t=>{let e=t.target.checked,s=new Set;document.querySelectorAll("[data-repair-id]").forEach(i=>{let a=b==null?void 0:b.items.find(l=>l.issue.id===i.dataset.repairId),r=a==null?void 0:a.options.find(l=>l.automatic);!a||!r||s.has(a.target)||(s.add(a.target),i.querySelectorAll(".repair-option").forEach(l=>l.checked=e&&l.value===r.id),i.querySelector(".repair-enabled").checked=e,i.querySelector(".repair-detail").textContent=e?r.detail:"",i.querySelector("summary").textContent=e?"\u4FEE\u6539\u4E3A\uFF1A"+r.label:"\u9009\u62E9\u4FEE\u6539\u76EE\u6807")}),Q()};n("repair-close").onclick=()=>{g||(K="",q.close())};q.addEventListener("cancel",t=>{g?t.preventDefault():K=""});n("repair-apply").onclick=()=>{if(!b||g)return;let t=Be();t.length&&(g=!0,Q(),n("repair-close").disabled=!0,h({type:"repair-apply",planId:b.id,choices:t}))};function fe(){if(!L)return;let{log:t,automatic:e,blockers:s,verified:i,verificationMessage:a,undoBatches:r}=L,l=t.entries.filter(p=>p.status==="applied").length,c=t.entries.filter(p=>p.status!=="applied"),u=t.entries.filter(p=>p.status==="applied"&&p.association==="teamText").length,f=t.entries.filter(p=>p.status==="applied"&&p.association==="teamColor").length,E=o?P(o.issues).length:void 0;n("repair-feedback").hidden=!1,n("repair-feedback").dataset.state=l?"success":"neutral",n("repair-feedback").innerHTML=`<strong>${l?`\u2713 \u5DF2\u4FEE\u590D ${l} \u9879`:"\u68C0\u67E5\u5B8C\u6210 \xB7 \u672C\u6B21\u672A\u4FEE\u6539"}</strong>${l?`<div class="feedback-counts">\u5DF2\u5173\u8054\u56E2\u961F\u6587\u5B57 ${u} \u9879 \xB7 \u989C\u8272 ${f} \u9879${l-u-f?`<br>\u5176\u4ED6\u8C03\u6574 ${l-u-f} \u9879`:""}</div>`:""}<div>${i?`\u5DF2\u590D\u67E5${E===void 0?"":` \xB7 ${E} \u7EC4\u5F85\u5904\u7406`}`:d(a!=null?a:"\u672C\u6B21\u590D\u67E5\u672A\u5B8C\u6210\uFF0C\u8BF7\u91CD\u65B0\u68C0\u67E5")}${c.length?` \xB7 ${c.length} \u9879\u672A\u5B8C\u6210`:""}</div>${l?`<div class="feedback-undo">${r&&r>1?`\u8FDE\u7EED\u4FEE\u6539 ${r} \u6279\uFF0C\u53EF\u5728 Figma \u4E2D\u9010\u6279\u64A4\u9500\u3002`:"\u53EF\u5728 Figma \u4E2D\u64A4\u9500\u672C\u6B21\u4FEE\u6539\u3002"}</div>`:""}<div class="feedback-actions">${E?'<button type="button" data-feedback-action="remaining">\u67E5\u770B\u5269\u4F59\u95EE\u9898</button>':""}${l?'<button type="button" data-feedback-action="locate">\u5B9A\u4F4D\u4FEE\u6539\u56FE\u5C42</button>':""}</div>${t.entries.length?`<details><summary>\u4FEE\u6539\u660E\u7EC6</summary>${t.entries.map(p=>`<div>${p.status==="applied"?"\u2713":"!"} <button type="button" class="feedback-layer" data-feedback-node="${d(p.nodeId)}">${d(p.nodeName)} \u2197</button>\uFF1A${d(p.before)} \u2192 ${d(p.after)}${p.message?` \xB7 ${d(p.message)}`:""}</div>`).join("")}</details>`:""}${s.length?`<details ${l?"":"open"}><summary>\u672A\u5904\u7406\u539F\u56E0</summary>${s.map(p=>`<div>${p.count} \u9879\uFF1A${d(p.reason)}</div>`).join("")}</details>`:""}`,n("footer-status").textContent=i?"\u68C0\u67E5\u5B8C\u6210 \xB7 \u5DF2\u590D\u67E5":a!=null?a:"\u672C\u6B21\u590D\u67E5\u672A\u5B8C\u6210\uFF0C\u8BF7\u91CD\u65B0\u68C0\u67E5"}n("repair-feedback").onclick=t=>{var s;let e=t.target.closest("button");!e||m||(e.dataset.feedbackNode?h({type:"locate",nodeIds:[e.dataset.feedbackNode]}):e.dataset.feedbackAction==="locate"?h({type:"locate",nodeIds:[...new Set((s=L==null?void 0:L.log.entries.filter(i=>i.status==="applied").map(i=>i.nodeId))!=null?s:[])]}):e.dataset.feedbackAction==="remaining"&&(V=!1,S=!1,Z="",N="all",T=8,n("search").value="",k(),n("issue-list").scrollIntoView({block:"start",behavior:"smooth"})))};function ie(t){L=void 0,n("repair-feedback").hidden=!1,n("repair-feedback").dataset.state=t.startsWith("\u64CD\u4F5C\u672A\u5B8C\u6210")?"error":t.startsWith("\u2713")?"success":"neutral",n("repair-feedback").textContent=t,n("footer-status").textContent=t.startsWith("\u64CD\u4F5C\u672A\u5B8C\u6210")?"\u64CD\u4F5C\u672A\u5B8C\u6210":t.startsWith("\u2713")?"\u64CD\u4F5C\u5B8C\u6210":"\u6B63\u5728\u5904\u7406\u2026"}n("auto-repair").onclick=()=>{var e;if(m)return;let t=X();if(o&&t&&!t.automatic){t.manual?$e((e=t.manualIssueIds)!=null?e:U.filter(s=>s.priority<5).flatMap(s=>s.members.map(i=>i.id))):be();return}I=!0,y(!0),n("cancel").hidden=!0,h(o?{type:"auto-repair"}:{type:"auto-repair",scope:n("scope").value})};n("cleanup").onclick=()=>{var t;m||($=void 0,n("cleanup-items").innerHTML='<div class="note">\u6B63\u5728\u67E5\u627E\u53EF\u6E05\u7406\u56FE\u5C42\u2026</div>',n("cleanup-range").textContent=`\u8303\u56F4\uFF1A${(o==null?void 0:o.scopeNames.join("\u3001"))||(n("scope").value==="page"?"\u5F53\u524D\u9875\u9762":v.names.join("\u3001")||"\u5F53\u524D\u9009\u4E2D\u56FE\u5C42")}`,n("cleanup-meta").textContent="",n("cleanup-apply").disabled=!0,n("cleanup-all").checked=!0,B.showModal(),y(!0),n("cancel").hidden=!0,n("progress-text").textContent="\u6B63\u5728\u67E5\u627E\u53EF\u6E05\u7406\u56FE\u5C42\u2026",h({type:"cleanup-preview",scope:(t=o==null?void 0:o.scope)!=null?t:n("scope").value}))};function Ke(){if(!$)return;let t=["\u7A7A\u6587\u5B57","\u7A7A\u5206\u7EC4","\u9690\u85CF\u56FE\u5C42"];n("cleanup-meta").textContent=`${t.map(e=>`${e} ${$.items.filter(s=>s.reason===e).length}`).join(" \xB7 ")}\u3002\u68C0\u67E5 ${$.scanned} \u4E2A\u56FE\u5C42\uFF0C\u4FDD\u7559 ${$.protected} \u4E2A\u56E0\u7EC4\u4EF6\u3001\u9501\u5B9A\u6216\u5F15\u7528\u53D7\u4FDD\u62A4\u7684\u5019\u9009\u3002`,n("cleanup-items").innerHTML=t.map(e=>{let s=$.items.filter(i=>i.reason===e);return s.length?`<section class="cleanup-category"><label class="cleanup-category-title"><input type="checkbox" data-cleanup-category="${e}" checked><strong>${e}</strong><span>${s.length} \u4E2A</span></label>${e==="\u9690\u85CF\u56FE\u5C42"?'<p class="hint">\u53EF\u80FD\u5305\u542B\u5907\u7528\u65B9\u6848\uFF0C\u53EF\u53D6\u6D88\u8FD9\u7C7B\u6E05\u7406\u3002</p>':""}${s.map(i=>`<div class="cleanup-item"><input type="checkbox" data-cleanup-id="${d(i.id)}" data-cleanup-reason="${e}" aria-label="\u5220\u9664 ${d(i.name)}" checked><span><strong>${d(i.name)}</strong><small>${i.descendants?`\u542B ${i.descendants} \u4E2A\u5B50\u56FE\u5C42`:"\u4EC5\u6B64\u56FE\u5C42"}</small><small class="cleanup-path" title="${d(i.path)}">${d(i.path)}</small></span><button type="button" data-cleanup-locate="${d(i.id)}">\u5B9A\u4F4D</button></div>`).join("")}</section>`:""}).join("")||'<div class="empty-list">\u6CA1\u6709\u53EF\u6E05\u7406\u7684\u56FE\u5C42</div>',ee()}function Fe(){return Array.from(document.querySelectorAll("[data-cleanup-id]:checked")).map(t=>t.dataset.cleanupId)}function ee(){let t=Fe().length;n("cleanup-apply").textContent=`\u5220\u9664 ${t} \u4E2A\u56FE\u5C42`,n("cleanup-apply").disabled=g||!t;let e=n("cleanup-all");e.disabled=!($!=null&&$.items.length),e.checked=!!t&&t===($==null?void 0:$.items.length),e.indeterminate=!!t&&!e.checked,document.querySelectorAll("[data-cleanup-category]").forEach(s=>{let i=Array.from(document.querySelectorAll("[data-cleanup-id]")).filter(a=>a.dataset.cleanupReason===s.dataset.cleanupCategory);s.checked=i.every(a=>a.checked),s.indeterminate=!s.checked&&i.some(a=>a.checked),s.disabled=g}),document.querySelectorAll("[data-cleanup-id]").forEach(s=>s.disabled=g),e.disabled=g||!($!=null&&$.items.length)}n("cleanup-items").addEventListener("change",t=>{let e=t.target;e.dataset.cleanupCategory&&document.querySelectorAll("[data-cleanup-id]").forEach(s=>{s.dataset.cleanupReason===e.dataset.cleanupCategory&&(s.checked=e.checked)}),ee()});n("cleanup-items").onclick=t=>{let e=t.target.closest("[data-cleanup-locate]");e&&(t.preventDefault(),m||h({type:"locate",nodeIds:[e.dataset.cleanupLocate]}))};n("cleanup-all").onchange=t=>{let e=t.target.checked;document.querySelectorAll("[data-cleanup-id]").forEach(s=>s.checked=e),ee()};n("cleanup-close").onclick=()=>{g||B.close()};B.addEventListener("cancel",t=>{g&&t.preventDefault()});n("cleanup-apply").onclick=()=>{if(!$||g)return;let t=Fe();t.length&&(g=!0,ee(),n("cleanup-close").disabled=!0,h({type:"cleanup-apply",planId:$.id,nodeIds:t}))};n("sync-text-library").onclick=()=>{m||(O=!0,y(!0),h({type:"sync-text-library"}))};n("retry-library").onclick=()=>{m||z||(z=!0,O=!0,y(!0),n("retry-library").textContent="\u8BFB\u53D6\u4E2D\u2026",h({type:"retry-library"}))};n("clear-mappings").onclick=()=>{!m&&ye&&(o&&re(),h({type:"clear-mappings"}))};ge();me();h({type:"ready"});})();
 </script>
 </body></html>
