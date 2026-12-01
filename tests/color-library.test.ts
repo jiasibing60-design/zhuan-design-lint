@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { setColorLibrary,rememberColorStyles,knownTeamPaints } from '../src/plugin/color-library';
+import { findCandidates } from '../src/plugin/candidates';
+import { prepareRepair } from '../src/plugin/repairs';
+import { DEFAULT_SETTINGS } from '../src/shared/types';
+import { lintNode } from '../src/plugin/rules';
+test('从真实远程颜色样式学习 key，按 key 导入并关联，团队更新后阻止应用',async()=>{
+  setColorLibrary([]);const black={type:'SOLID',color:{r:17/255,g:17/255,b:17/255},opacity:1} as SolidPaint;
+  const style={id:'S:remote',key:'published-paint',name:'ZHUAN Design / 文字/一级',remote:true,type:'PAINT',paints:[black]};
+  let saved:any;let imports=0;
+  (globalThis as any).figma={getStyleByIdAsync:async()=>style,getLocalPaintStylesAsync:async()=>[],importStyleByKeyAsync:async(key:string)=>{assert.equal(key,style.key);imports++;return style;},clientStorage:{setAsync:async(_k:string,v:any)=>saved=v},variables:{getLocalVariablesAsync:async()=>[]},teamLibrary:{getAvailableLibraryVariableCollectionsAsync:async()=>[]}};
+  await rememberColorStyles([style.id]);assert.equal(saved[0].key,style.key);assert.equal(knownTeamPaints()[0].key,style.key);
+  const node:any={type:'RECTANGLE',fills:[black],setFillStyleIdAsync:async(id:string)=>{node.fillStyleId=id;}};
+  const issue=lintNode({id:'1',name:'文字',type:'RECTANGLE',path:'Page / 文字',fills:[black]},DEFAULT_SETTINGS)[0];
+  const candidates=await findCandidates(issue,node);assert.equal(candidates[0].remote,true);
+  const option:any={id:'candidate:'+candidates[0].id,action:{kind:'candidate',candidate:candidates[0]}};
+  const execute=await prepareRepair(issue,node,option);assert.equal(node.fillStyleId,undefined);await execute();assert.equal(node.fillStyleId,style.id);assert.equal(imports,1);
+  style.paints=[{...black,color:{r:0,g:0,b:0}}];await assert.rejects(()=>prepareRepair(issue,node,option),/不再同值/);
+  setColorLibrary([]);
+});
+test('已发布本地颜色样式自动记住，Figma 非枚举 getter 属性仍完整保留',async()=>{
+  setColorLibrary([]);const paints=[{type:'SOLID',color:{r:0,g:0,b:0}}];
+  const s:any={getPublishStatusAsync:async()=>'CURRENT'};
+  for(const [key,value] of Object.entries({id:'local',key:'real-key',name:'文字/一级',paints,remote:false,type:'PAINT'}))Object.defineProperty(s,key,{get:()=>value,enumerable:false});
+  (globalThis as any).figma={getLocalPaintStylesAsync:async()=>[s],clientStorage:{setAsync:async()=>{}}};
+  await rememberColorStyles([],true);const {createCandidateContext}=await import('../src/plugin/catalog');
+  const values=await createCandidateContext().paints();assert.equal(values[0].key,'real-key');assert.equal(values[0].remote,true);assert.deepEqual(values[0].paints,paints);
+  setColorLibrary([]);
+});
