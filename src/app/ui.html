@@ -1,22 +1,56 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>转转 Design Lint</title><style>/* INLINE_CSS */</style></head>
 <body>
-<header><div class="brand"><span class="brand-icon">✓</span><strong>转转 Design Lint</strong></div><div class="header-tools"><button data-tab="spec">规范</button><button data-tab="settings">设置</button></div></header>
+<header class="app-header">
+  <div class="brand"><span class="brand-icon" aria-hidden="true"></span><strong>转转 Design Lint</strong></div>
+  <nav class="header-tools" aria-label="插件页面">
+    <button type="button" data-tab="check" class="active" aria-current="page">检查</button>
+    <button type="button" data-tab="spec">规范</button>
+    <button type="button" data-tab="settings">设置</button>
+  </nav>
+</header>
 <main>
 <section id="check-view">
-  <div class="scope-panel"><div class="eyebrow">交付检查 <span id="page-name"></span></div><div class="scope-row"><select id="scope" aria-label="检查范围"><option value="selection">选中图层</option><option value="page">当前页面</option></select><button id="scan" class="primary">开始检查</button><button id="cancel" hidden>取消</button></div><p class="hint" id="selection-hint">在 Figma 中选择要交付的设计稿</p></div>
-  <div class="quick-actions"><button id="auto-repair" disabled><span>✦</span> 一键修复</button><button id="cleanup"><span>⌫</span> 清理图层</button></div>
-  <p class="hint action-hint">明确匹配的项目直接修复；清理前可预览删除范围。</p>
+  <div class="scope-panel">
+    <div class="scope-heading">
+      <h1>交付走查</h1>
+      <p id="page-name"></p>
+    </div>
+    <div class="scope-art" aria-hidden="true"><span class="art-back"></span><span class="art-front"><i></i><i></i><i></i></span><span class="art-line"></span></div>
+    <div class="scope-content">
+      <label for="scope" class="scope-label">检查范围</label>
+      <div class="scope-row"><select id="scope"><option value="selection">选中图层</option><option value="page">当前页面</option></select><button id="auto-repair" class="primary">检查并修复</button></div>
+      <div class="scope-status"><p class="hint" id="selection-hint">在 Figma 中选择要交付的设计稿</p><button id="update-scope" class="text-button" hidden>更新检查范围</button></div>
+      <p id="scope-change-note" class="hint" hidden></p>
+      <div class="quick-actions"><button id="scan">仅检查</button><button id="cleanup">清理图层</button><button id="cancel" hidden>取消</button></div>
+      <p class="hint action-hint" id="action-hint">核对文字、圆角和团队样式。</p>
+    </div>
+  </div>
+  <div class="library-panel" role="status" aria-live="polite">
+    <div class="library-row"><span id="color-library-state" data-state="loading">颜色库读取中</span><span id="team-text-state" data-state="loading">文字样式读取中</span><button id="retry-library" class="text-button">重试</button></div>
+    <p id="library-help" class="hint" hidden></p>
+  </div>
   <div id="scan-progress" class="progress" hidden><span class="spinner"></span><span id="progress-text">正在检查图层…</span></div>
-  <div id="repair-feedback" class="note" hidden></div>
-  <div id="welcome" class="welcome"><span class="welcome-check">✓</span><h1>交付前，检查一次</h1><p>文字样式 · 颜色关联 · 规范核对<br>找到问题，定位图层，直接修复。</p></div>
+  <div id="repair-feedback" class="note" role="status" aria-live="polite" hidden></div>
+  <div id="welcome" class="welcome"><span class="welcome-icon" aria-hidden="true"><i></i><i></i><i></i></span><h2>等待检查</h2><p>使用「仅检查」可先查看问题和修复数量。</p></div>
   <div id="results" hidden>
-    <div id="summary" class="summary"></div>
-    <div class="stats"><button data-filter="all" class="active">全部 <span id="count-all">0</span></button><button data-filter="text">文字 <span id="count-text">0</span></button><button data-filter="color">颜色 <span id="count-color">0</span></button><button data-filter="radius">圆角 <span id="count-radius">0</span></button></div>
-    <div class="filter-row"><label class="search"><span>⌕</span><input id="search" placeholder="搜索图层、问题、颜色值" aria-label="搜索检查结果"></label><select id="severity" aria-label="问题级别"><option value="all">全部级别</option><option value="error">待修复</option><option value="warning">待核对</option></select></div>
+    <div class="results-overview">
+      <div id="summary" class="summary"></div>
+      <div id="repair-summary" class="repair-summary" role="status" aria-live="polite" hidden></div>
+    </div>
+    <div id="category-tabs" class="category-tabs" role="tablist" aria-label="问题类型" aria-describedby="category-count-hint">
+      <button id="category-all" role="tab" aria-selected="true" aria-controls="issue-panel" tabindex="0" data-category="all">全部 <span>0</span></button>
+      <button id="category-text" role="tab" aria-selected="false" aria-controls="issue-panel" tabindex="-1" data-category="text">文字 <span>0</span></button>
+      <button id="category-fill" role="tab" aria-selected="false" aria-controls="issue-panel" tabindex="-1" data-category="fill">颜色 <span>0</span></button>
+      <button id="category-stroke" role="tab" aria-selected="false" aria-controls="issue-panel" tabindex="-1" data-category="stroke">描边 <span>0</span></button>
+      <button id="category-radius" role="tab" aria-selected="false" aria-controls="issue-panel" tabindex="-1" data-category="radius">圆角 <span>0</span></button>
+      <button id="category-layout" role="tab" aria-selected="false" aria-controls="issue-panel" tabindex="-1" data-category="layout">布局 <span>0</span></button>
+    </div>
+    <div class="filter-row"><label class="search"><span class="search-icon" aria-hidden="true"></span><input id="search" placeholder="搜索图层、问题、颜色值" aria-label="搜索检查结果"></label><label class="focus-toggle"><input id="focus-only" type="checkbox" checked> 只看重点</label></div>
+    <p id="category-count-hint" class="hint type-count-hint">各类型仅统计重点问题</p>
     <div class="list-toolbar"><div><button id="show-open" class="text-button active">待处理 <span id="open-count"></span></button><button id="show-ignored" class="text-button">已忽略 <span id="ignored-count"></span></button></div><button id="select-visible" class="text-button">定位筛选结果</button></div>
-    <div class="repair-toolbar"><label><input id="select-repairs" type="checkbox"> 选择筛选结果</label><button id="repair-selected">修复所选 <span id="repair-count">0</span></button></div>
-    <div id="issue-list" class="issue-list"></div>
+    <details class="batch-tools"><summary>批量选择</summary><div class="repair-toolbar"><label><input id="select-repairs" type="checkbox"> 选择筛选结果</label><button id="repair-selected">修复所选 <span id="repair-count">0</span></button></div></details>
+    <div id="issue-panel" role="tabpanel" aria-labelledby="category-all" tabindex="0"><div id="issue-list" class="issue-list"></div><button id="load-more" class="load-more" hidden>显示更多问题</button></div>
     <details class="report-details"><summary>检查范围与导出报告</summary><div class="report-row"><span id="scan-meta"></span><div><button id="export-json">JSON 报告</button><button id="export-csv">CSV 报告</button></div></div>
     <div id="coverage" class="coverage"></div></details>
   </div>
@@ -24,17 +58,24 @@
 <section id="spec-view" hidden></section>
 <section id="settings-view" hidden>
   <div class="section-title"><h2>检查设置</h2><button data-tab="check">返回检查</button></div>
+  <div class="settings-card"><h3>团队样式</h3><p id="text-library-status" class="hint">尚未读取团队文字样式</p><button id="sync-text-library" type="button">同步本文件团队样式</button><p class="hint">本页已用的团队样式自动识别。首次使用文字库，可先在本页应用一次，或在库源文件同步已发布样式。</p></div>
+  <div class="settings-card"><h3>已记住的修复选择</h3><p id="mapping-status" class="hint">尚未记住手动选择</p><button id="clear-mappings" type="button" class="text-button" disabled>清除已记住的选择</button><p class="hint">同一检查范围内，相同条件复用你确认的团队样式；清除后重新选择。</p></div>
   <form id="settings-form">
     <div class="settings-card"><h3>检查内容</h3>
-      <label><div><strong>文字样式</strong><small>逐段检查混合文字，找出未套用样式的区间</small></div><input type="checkbox" name="text"></label>
+      <label><div><strong>文字样式</strong><small>逐段核对样式关联、字号、行高和字重</small></div><input type="checkbox" name="text"></label>
       <label><div><strong>填充颜色</strong><small>检查每层填充的颜色样式或变量关联</small></div><input type="checkbox" name="fill"></label>
       <label><div><strong>描边颜色</strong><small>检查每层描边的颜色样式或变量关联</small></div><input type="checkbox" name="stroke"></label>
-      <label><div><strong>圆角规范</strong><small>分别核对四个角；直角 0 允许通过</small></div><input type="checkbox" name="radius"></label>
+      <label><div><strong>圆角规范</strong><small>按可识别的组件类型和尺寸逐角核对</small></div><input type="checkbox" name="radius"></label>
     </div>
     <div class="settings-card"><h3>团队规范</h3>
-      <label><div><strong>核对规范数值</strong><small>颜色、透明度、字号、字体、价格字形和圆角</small></div><input type="checkbox" name="checkSpec"></label>
+      <label><div><strong>核对规范数值</strong><small>按 Figma 源稿核对文字和圆角，并检查团队颜色关联</small></div><input type="checkbox" name="checkSpec"></label>
       <label><div><strong>语义颜色建议</strong><small>基础色引用与明显的文字 / 描边用途提醒</small></div><input type="checkbox" name="semanticHints"></label>
-      <label class="scale-label"><div><strong>规范数值标尺</strong><small>规范未确认 1× / 2×；默认使用原始值</small></div><select name="scale"><option value="1">Figma 原始值</option><option value="0.5">原始值 × 0.5</option></select></label>
+      <label class="scale-label"><div><strong>文字与圆角标尺</strong><small>Figma 源稿采用 2×，375px 逻辑稿请选择 1×</small></div><select name="scale"><option value="1">2× 稿 · 使用源稿数值</option><option value="0.5">1× 稿 · 源稿数值减半</option></select></label>
+    </div>
+    <div class="settings-card"><h3>布局辅助工具</h3>
+      <label><div><strong>间距与触控核对</strong><small>按旧版辅助基线检查自动布局间距和原型触控区域</small></div><input type="checkbox" name="layout"></label>
+      <label><div><strong>卡片自动布局</strong><small>启用辅助核对后，可将结构明确的卡片转换为自动布局</small></div><input type="checkbox" name="autoLayout"></label>
+      <label class="scale-label"><div><strong>辅助工具 dp 换算</strong><small>按项目平台和设计稿倍率选择</small></div><select name="dpScale"><option value="1">1dp = 1 Figma 单位（1×）</option><option value="2">1dp = 2 Figma 单位（2×）</option></select></label>
     </div>
     <div class="settings-card"><h3>检查范围与更新</h3>
       <label><div><strong>包含隐藏图层</strong><small>同时检查隐藏图层及其子图层</small></div><input type="checkbox" name="includeHidden"></label>
@@ -45,13 +86,13 @@
     <button type="submit" class="primary full">保存设置</button>
     <button id="clear-ignored" type="button" class="text-button full">恢复本页面全部已忽略问题</button>
   </form>
-  <div class="note">检查在本地运行。规范来自已核实的变量快照，尚未定义的行高、间距、组件状态等需要人工验收。忽略记录保存在当前 Figma 页面中。</div>
+  <div class="note">检查在本地运行。栅格、提示和组件用途按 Figma 源稿人工核对。忽略记录保存在当前 Figma 页面中。</div>
 </section>
 </main>
-<footer><span class="status-dot"></span><span id="footer-status">交付前，检查一次</span><a id="spec-link" target="_blank" rel="noopener noreferrer">查看规范 ↗</a></footer>
+<footer class="app-footer"><span class="status-dot" aria-hidden="true"></span><span id="footer-status">本地检查</span><small class="version">v2.6.1</small><a id="spec-link" target="_blank" rel="noopener noreferrer">查看规范 ↗</a></footer>
 <div id="toast" role="status" hidden></div>
 <dialog id="issue-dialog"><form id="dialog-form"><div id="dialog-content"></div><div class="dialog-actions"><button id="dialog-close" type="button">取消</button><button id="dialog-submit" type="submit" class="primary">确认</button></div></form></dialog>
-<dialog id="repair-dialog"><div class="repair-dialog-header"><h3>选择修复目标</h3><p>选择符合用途的目标值，应用后自动复查。</p><label><input id="auto-repairs" type="checkbox"> 选中可直接修复的项目</label></div><div id="repair-items"></div><div class="dialog-actions"><button id="repair-close">取消</button><button id="repair-apply" class="primary" disabled>应用修复</button></div></dialog>
-<dialog id="cleanup-dialog"><div class="repair-dialog-header"><h3>清理图层</h3><p>空文字、空分组、隐藏图层。删除包含子图层，可在 Figma 撤销。</p><p id="cleanup-meta"></p><label><input id="cleanup-all" type="checkbox" checked> 全选</label></div><div id="cleanup-items"></div><div class="dialog-actions"><button id="cleanup-close">取消</button><button id="cleanup-apply" class="primary" disabled>删除所选</button></div></dialog>
+<dialog id="repair-dialog"><div class="repair-dialog-header"><h3>选择修复目标</h3><p id="repair-batch-hint">相同问题只需选择一次，修改后自动复查。</p><label hidden><input id="auto-repairs" type="checkbox"> 选中可直接修复的项目</label></div><div id="repair-items"></div><div class="dialog-actions"><button id="repair-close">取消</button><button id="repair-apply" class="primary" disabled>应用修复</button></div></dialog>
+<dialog id="cleanup-dialog"><div class="repair-dialog-header"><h3>清理图层</h3><p id="cleanup-range"></p><p>按类别选择，隐藏图层可单独取消。删除包含子图层，可在 Figma 撤销。</p><p id="cleanup-meta"></p><label><input id="cleanup-all" type="checkbox" checked> 全选候选</label></div><div id="cleanup-items"></div><div class="dialog-actions"><button id="cleanup-close">取消</button><button id="cleanup-apply" class="primary" disabled>删除所选</button></div></dialog>
 <script>/* INLINE_JS */</script>
 </body></html>

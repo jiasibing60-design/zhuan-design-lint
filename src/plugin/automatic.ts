@@ -9,14 +9,14 @@ export function repairConflict(a: { item: RepairItem; option: RepairOption }, b:
   return (wholeText(a.option) || wholeText(b.option)) && x.category === 'text' && y.category === 'text'
     && x.start! < y.end! && x.end! > y.start!;
 }
-export function automaticChoices(items: RepairItem[]) {
+export function automaticChoices(items: RepairItem[],limit=100) {
   const selected: { item: RepairItem; option: RepairOption }[] = [];
   for (const item of items) {
     const options = item.options.filter(o => o.automatic);
     if (options.length !== 1) continue;
     const next = { item, option: options[0] };
     if (!selected.some(other => repairConflict(other, next))) selected.push(next);
-    if (selected.length === 100) break;
+    if (selected.length === limit) break;
   }
   return selected.map(({ item, option }) => ({ issueId: item.issue.id, optionId: option.id }));
 }

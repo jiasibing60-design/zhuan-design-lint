@@ -6,7 +6,7 @@ import { DEFAULT_SETTINGS } from '../src/shared/types';
 const black={type:'SOLID',color:{r:17/255,g:17/255,b:17/255},opacity:1} as SolidPaint;
 test('同值样式和变量候选；透明度不同的变量不匹配；逐层应用保留其他填充',async()=>{
   const style={id:'S:1',name:'文字/一级',paints:[black]};
-  const vars=[{id:'v1',name:'文字/一级',resolveForConsumer:()=>({value:{...black.color,a:1}})},{id:'v2',name:'蒙层/遮罩',resolveForConsumer:()=>({value:{...black.color,a:0.7}})}];
+  const vars=[{id:'v1',resolvedType:'COLOR',name:'文字/一级',resolveForConsumer:()=>({value:{...black.color,a:1}})},{id:'v2',resolvedType:'COLOR',name:'蒙层/遮罩',resolveForConsumer:()=>({value:{...black.color,a:0.7}})}];
   (globalThis as any).figma={getLocalPaintStylesAsync:async()=>[style],variables:{getLocalVariablesAsync:async()=>vars,getVariableByIdAsync:async()=>vars[0],setBoundVariableForPaint:(p:SolidPaint,_field:string,v:any)=>({...p,boundVariables:{color:{type:'VARIABLE_ALIAS',id:v.id}}})}};
   const issue=lintNode({id:'1:1',name:'矩形',type:'RECTANGLE',path:'Page / 矩形',fills:[black]},DEFAULT_SETTINGS)[0];
   const node={type:'RECTANGLE',fills:[black,{type:'IMAGE',imageHash:'image1'}],setFillStyleIdAsync:async()=>{}} as any;
@@ -20,21 +20,33 @@ test('同值样式和变量候选；透明度不同的变量不匹配；逐层�
 });
 test('文字样式候选比较行高、字距等属性，应用仅作用于问题区间',async()=>{
   const font={family:'PingFang SC',style:'Medium'};
-  const style={id:'S:text',name:'正文',fontName:font,fontSize:24,lineHeight:{unit:'AUTO'},letterSpacing:{unit:'PIXELS',value:0},textCase:'ORIGINAL',textDecoration:'NONE',paragraphIndent:0,paragraphSpacing:0};
+  const style={type:'TEXT',id:'S:text',name:'正文',fontName:font,fontSize:24,lineHeight:{unit:'AUTO'},letterSpacing:{unit:'PIXELS',value:0},textCase:'ORIGINAL',textDecoration:'NONE',paragraphIndent:0,paragraphSpacing:0};
   const calls:any[]=[];
-  (globalThis as any).figma={getLocalTextStylesAsync:async()=>[style,{...style,id:'wrong',lineHeight:{unit:'PIXELS',value:30}}],loadFontAsync:async(f:any)=>calls.push(['font',f])};
-  const node={type:'TEXT',getRangeFontName:()=>font,getRangeFontSize:()=>24,getRangeLineHeight:()=>style.lineHeight,getRangeLetterSpacing:()=>style.letterSpacing,getRangeTextCase:()=>style.textCase,getRangeTextDecoration:()=>style.textDecoration,paragraphIndent:0,paragraphSpacing:0,setRangeTextStyleIdAsync:async(...args:any[])=>calls.push(['apply',...args])} as any;
+  (globalThis as any).figma={getStyleByIdAsync:async()=>({...style,type:'TEXT'}),getLocalTextStylesAsync:async()=>[style,{...style,id:'wrong',lineHeight:{unit:'PIXELS',value:30}}],loadFontAsync:async(f:any)=>calls.push(['font',f])};
+  let appliedId='';
+  const node={type:'TEXT',characters:'前后文字',getStyledTextSegments:()=>[{start:2,end:4,characters:'文字',fontName:font,fontSize:24,lineHeight:style.lineHeight,letterSpacing:style.letterSpacing,textCase:style.textCase,textDecoration:style.textDecoration,paragraphIndent:0,paragraphSpacing:0,textStyleId:appliedId,fillStyleId:'',fills:[],boundVariables:{}}],getRangeFontName:()=>font,getRangeFontSize:()=>24,getRangeLineHeight:()=>style.lineHeight,getRangeLetterSpacing:()=>style.letterSpacing,getRangeTextCase:()=>style.textCase,getRangeTextDecoration:()=>style.textDecoration,paragraphIndent:0,paragraphSpacing:0,setRangeTextStyleIdAsync:async(...args:any[])=>{appliedId=args[2];calls.push(['apply',...args]);}} as any;
   const issue=lintNode({id:'1:1',name:'文字',type:'TEXT',path:'Page / 文字',runs:[{start:2,end:4,text:'文字',styleId:'',font,size:24,fills:[],fillStyleId:''}]},DEFAULT_SETTINGS)[0];
   const found=await findCandidates(issue,node);assert.deepEqual(found.map(c=>c.id),['S:text']);
-  await applyCandidate(issue,node,found[0]);assert.deepEqual(calls[1],['apply',2,4,'S:text']);
+  await applyCandidate(issue,node,found[0]);assert.deepEqual(calls[calls.length-1],['apply',2,4,'S:text']);
 });
-test('已启用 ZHUAN 团队库候选仅在应用时导入，最新值不同则阻止改色',async()=>{
+test('团队库候选按实际模式值匹配，应用前值变化则阻止改色',async()=>{
   let imports=0;
-  const v={id:'remote1',name:'文字/一级',resolveForConsumer:()=>({value:{r:0,g:0,b:0,a:1}})};
-  (globalThis as any).figma={getLocalPaintStylesAsync:async()=>[],variables:{getLocalVariablesAsync:async()=>[],importVariableByKeyAsync:async()=>{imports++;return v;}},teamLibrary:{getAvailableLibraryVariableCollectionsAsync:async()=>[{name:'ZHUAN / Color',key:'collection1'}],getVariablesInLibraryCollectionAsync:async()=>[{name:'文字/一级',key:'published1',resolvedType:'COLOR'}]}};
+  let value={...black.color,a:1};
+  const v={id:'remote1',key:'published1',resolvedType:'COLOR',name:'文字/一级',resolveForConsumer:()=>({value})};
+  (globalThis as any).figma={getLocalPaintStylesAsync:async()=>[],variables:{getLocalVariablesAsync:async()=>[],importVariableByKeyAsync:async()=>{imports++;return v;}},teamLibrary:{getAvailableLibraryVariableCollectionsAsync:async()=>[{name:'ZHUAN / Color',libraryName:'',key:'collection1'}],getVariablesInLibraryCollectionAsync:async()=>[{name:'文字/一级',key:'published1',resolvedType:'COLOR'}]}};
   const issue=lintNode({id:'1:1',name:'矩形',type:'RECTANGLE',path:'Page / 矩形',fills:[black]},DEFAULT_SETTINGS)[0];
   const node={type:'RECTANGLE',fills:[black]} as any;
-  const found=await findCandidates(issue,node);assert.equal(imports,0);assert.equal(found[0].key,'published1');
-  await assert.rejects(()=>applyCandidate(issue,node,found[0]),/当前模式值/);
-  assert.equal(imports,1);assert.equal(node.fills[0],black);
+  const found=await findCandidates(issue,node);assert.equal(imports,1);assert.equal(found[0].key,'published1');
+  value={r:0,g:0,b:0,a:1};
+  await assert.rejects(()=>applyCandidate(issue,node,found[0]),/预览后已更新/);
+  assert.equal(imports,2);assert.equal(node.fills[0],black);
+});
+test('ZHUANZHUAN Design 的基础色与新语义色按真实值匹配，每个预览仅导入一次',async()=>{
+  const descriptors=[{name:'中性色/强',key:'primitive',resolvedType:'COLOR'},{name:'业务/信息',key:'custom',resolvedType:'COLOR'}];let imports=0;
+  const variables=descriptors.map(v=>({...v,id:v.key,resolveForConsumer:()=>({value:{...black.color,a:1}})}));
+  (globalThis as any).figma={getLocalPaintStylesAsync:async()=>[],variables:{getLocalVariablesAsync:async()=>[],importVariableByKeyAsync:async(key:string)=>{imports++;return variables.find(v=>v.key===key);}},teamLibrary:{getAvailableLibraryVariableCollectionsAsync:async()=>[{name:'Color Primitives',libraryName:'zhuanzhuan Design',key:'c'}],getVariablesInLibraryCollectionAsync:async()=>descriptors}};
+  const {createCandidateContext}=await import('../src/plugin/catalog');const context=createCandidateContext();
+  const issue=lintNode({id:'1',name:'矩形',type:'RECTANGLE',path:'矩形',fills:[black]},DEFAULT_SETTINGS)[0],node={type:'RECTANGLE',fills:[black]} as any;
+  const a=await findCandidates(issue,node,context),b=await findCandidates(issue,node,context);
+  assert.equal(a.length,2);assert.deepEqual(a,b);assert.equal(imports,2);assert.ok(a.every(c=>c.collection==='zhuanzhuan Design'));
 });

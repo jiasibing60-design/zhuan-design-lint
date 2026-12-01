@@ -1,6 +1,6 @@
 {
   "name": "zhuan-design-lint",
-  "version": "2.2.0",
+  "version": "2.6.1",
   "private": true,
   "type": "module",
   "description": "转转设计交付前检查 · 基于 Design Lint",
